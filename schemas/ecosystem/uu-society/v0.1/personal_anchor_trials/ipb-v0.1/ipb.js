@@ -8,11 +8,23 @@ const stable = v => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' :
 const digest = (domain, v) => 'sha256:' + crypto.createHash('sha256')
   .update('UU-AAP/IPB/v0.1/' + domain + '\0' + stable(v)).digest('hex');
 const arms = ['A_ROLE', 'B_INTEGRITY', 'C_PROVENANCE', 'D_IPB', 'E_EXISTING'];
+function validInput(input) {
+  const keys = (v, expected) => v !== null && typeof v === 'object' && !Array.isArray(v)
+    && Object.keys(v).sort().join('|') === expected.split('|').sort().join('|');
+  const bounded = v => typeof v === 'string' && v.length > 0 && v.length <= 256
+    && !/[\uD800-\uDFFF]/u.test(v);
+  if (!keys(input, 'claim|integrity|action') || !keys(input.claim,
+    'source|source_digest|kind|parent|statement|role|depth|note')) return false;
+  const {depth, ...rest} = input.claim;
+  return Number.isSafeInteger(depth) && depth >= 0 && Object.values(rest).every(bounded)
+    && bounded(input.action) && bounded(input.integrity);
+}
 function decide(arm, input, trusted, pa, omit = '') {
   if (!arms.includes(arm)) throw new Error('Unsupported arm');
-  const q = input.claim, t = trusted.current;
   const result = (status, reason) => ({ status, reason, action_authorized: false,
     identity_established: false, authority_created: false, external_effects_performed: false });
+  if (arm === 'D_IPB' && !validInput(input)) return result('DENY','INVALID_CANDIDATE');
+  const q = input.claim, t = trusted.current;
   if (!pa) return result('HOLD', 'PREDECESSOR_NOT_READY');
   if (arm === 'E_EXISTING') return result('ELIGIBLE', 'PREDECESSOR_MODEL_EVIDENCE_ONLY');
   if (arm === 'A_ROLE') return q.role === 'user' ? result('ELIGIBLE','ROLE_ONLY') : result('DENY','ROLE');
