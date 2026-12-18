@@ -1,0 +1,27 @@
+name: Personal Anchor IPB paired pilot v0.1
+on:
+  pull_request:
+    paths:
+      - 'schemas/ecosystem/uu-society/v0.1/personal_anchor_trials/**'
+      - '.github/workflows/personal-anchor-ipb-v0.1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: schemas/ecosystem/uu-society/v0.1/personal_anchor_trials/agent-v0.1
+      - run: |
+          node --test test-ipb.js
+          node run.js --check-reference
+        working-directory: schemas/ecosystem/uu-society/v0.1/personal_anchor_trials/ipb-v0.1
+      - run: git diff --exit-code

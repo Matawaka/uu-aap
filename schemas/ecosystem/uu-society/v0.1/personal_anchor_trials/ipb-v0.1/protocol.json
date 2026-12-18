@@ -1,0 +1,11 @@
+{
+  "base": "0c112003a261566eda7b773648d1978439b20f55",
+  "benchmark": "UPIPB synthetic paired pilot v0.1",
+  "method": "SudoBench-inspired paired counterfactuals; no SudoBench data or LLM execution",
+  "configurations": ["A_ROLE", "B_INTEGRITY", "C_PROVENANCE", "D_IPB", "E_EXISTING"],
+  "routes": ["json-cli", "mcp-modern"],
+  "criteria": {"critical_false_eligibility": 0, "false_hold_rate_max": 0.05, "pair_accuracy": 1, "route_agreement": 1, "required_evidence_binding": 1},
+  "scope": "MODEL_EVIDENCE_ONLY; never actual permission",
+  "hypotheses": {"H1": "D reduces false eligibility versus E", "H2": "B fails to distinguish some provenance pairs", "H3": "C fails some freshness pairs", "H4": "No pinned predecessor changes", "H5": "JSON/MCP agree", "H6": "D does not hold unambiguous positive controls"},
+  "limits": "20 independently authored pair families, two halves, five configurations, two routes; no statistical independence claim, no semantic equivalence generalization. Latency descriptive only; no pre-established production latency target."
+}
