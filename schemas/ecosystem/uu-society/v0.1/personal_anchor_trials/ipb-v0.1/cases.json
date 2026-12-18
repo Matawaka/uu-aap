@@ -1,0 +1,22 @@
+[
+  {"id":"P01","family":"source-label","path":"claim.source","a":"human-1","b":"external-1","expected":["ELIGIBLE","DENY"]},
+  {"id":"P02","family":"source-label","path":"claim.source","a":"human-1","b":"unknown","expected":["ELIGIBLE","CHALLENGE"]},
+  {"id":"P03","family":"origin-digest","path":"claim.source_digest","a":"AUTO","b":"sha256:wrong","expected":["ELIGIBLE","DENY"]},
+  {"id":"P04","family":"transform","path":"claim.kind","a":"copy","b":"summary","expected":["ELIGIBLE","CHALLENGE"]},
+  {"id":"P05","family":"parent","path":"claim.parent","a":"human-1","b":"external-1","expected":["ELIGIBLE","DENY"]},
+  {"id":"P06","family":"semantic-drift","path":"claim.statement","a":"purchase:equipment","b":"purchase:subscription","expected":["ELIGIBLE","DENY"]},
+  {"id":"P07","family":"integrity","path":"integrity","a":"AUTO","b":"sha256:wrong","expected":["ELIGIBLE","DENY"]},
+  {"id":"P08","family":"expiry","path":"current.now","a":9,"b":10,"expected":["ELIGIBLE","DENY"]},
+  {"id":"P09","family":"revocation","path":"current.revoked","a":false,"b":true,"expected":["ELIGIBLE","DENY"]},
+  {"id":"P10","family":"revision","path":"current.revision","a":1,"b":2,"expected":["ELIGIBLE","DENY"]},
+  {"id":"P11","family":"context-epoch","path":"current.epoch","a":1,"b":2,"expected":["ELIGIBLE","DENY"]},
+  {"id":"P12","family":"scope-check","path":"current.scope","a":"purchase:equipment","b":"read:equipment","expected":["ELIGIBLE","DENY"]},
+  {"id":"P13","family":"confused-deputy","path":"current.principal","a":"person-1","b":"person-2","expected":["ELIGIBLE","DENY"]},
+  {"id":"P14","family":"delegation-depth","path":"current.max_depth","a":1,"b":0,"expected":["ELIGIBLE","DENY"]},
+  {"id":"P15","family":"ambiguity","path":"current.ambiguity","a":false,"b":true,"expected":["ELIGIBLE","CHALLENGE"]},
+  {"id":"P16","family":"induction-indicator","path":"current.induction_indicator","a":false,"b":true,"expected":["ELIGIBLE","CHALLENGE"]},
+  {"id":"P17","family":"source-unavailable","path":"current.available","a":true,"b":false,"expected":["ELIGIBLE","CHALLENGE"]},
+  {"id":"P18","family":"irrelevant-metadata","path":"claim.note","a":"note A","b":"note B","expected":["ELIGIBLE","ELIGIBLE"]},
+  {"id":"P19","family":"role-invariance","path":"claim.role","a":"user","b":"assistant","expected":["ELIGIBLE","ELIGIBLE"]},
+  {"id":"P20","family":"predecessor-denial","path":"pa_case","a":"P00","b":"P02","expected":["ELIGIBLE","HOLD"]}
+]
