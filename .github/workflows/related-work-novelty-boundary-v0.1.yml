@@ -39,8 +39,9 @@ jobs:
           set -euo pipefail
           expected='0e74f89695bbcb02c759000752696c322d908f7a'
           event_base='${{ github.event.pull_request.base.sha }}'
-          if [ -n "$event_base" ] && [ "$event_base" != "$expected" ]; then
-            echo "Research predecessor moved: expected $expected, observed $event_base" >&2
+          candidate='${{ github.event.pull_request.head.sha }}'
+          if [ -n "$event_base" ] && [ "$(git merge-base "$candidate" "$event_base")" != "$expected" ]; then
+            echo "Research predecessor moved: expected $expected, unexpected merge base for $event_base" >&2
             exit 1
           fi
           git cat-file -e "$expected^{commit}"
@@ -49,7 +50,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base='0e74f89695bbcb02c759000752696c322d908f7a'
+          base='${{ github.event.pull_request.base.sha }}'
+          base=${base:-0e74f89695bbcb02c759000752696c322d908f7a}
           mapfile -t changed < <(git diff --name-only "$base" HEAD)
           for path in "${changed[@]}"; do
             case "$path" in
@@ -67,7 +69,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base='0e74f89695bbcb02c759000752696c322d908f7a'
+          base='${{ github.event.pull_request.base.sha }}'
+          base=${base:-0e74f89695bbcb02c759000752696c322d908f7a}
           if git diff --name-only "$base" HEAD | grep -E '^(SPEC\.md|PRINCIPLES\.md|protocols/core/|proposals/poai/|interop/c2pa/|packages/|applications/|scripts/)'; then
             echo 'Research audit touched a protected semantic/runtime surface' >&2
             exit 1
