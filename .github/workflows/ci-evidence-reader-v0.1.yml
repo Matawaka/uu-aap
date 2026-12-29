@@ -46,7 +46,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -I -B tools/ci_evidence_reader/v0_1/prepare_smoke.py > "$RUNNER_TEMP/ci-reader-result/smoke-expectation.json"
+          python -I -B tools/ci_evidence_reader/v0_1/prepare_smoke.py --live > "$RUNNER_TEMP/ci-reader-result/smoke-expectation.json"
           python -I -B tools/ci_evidence_reader/v0_1/collector.py \
             --expectation "$RUNNER_TEMP/ci-reader-result/smoke-expectation.json" \
             --per-page 1 --output "$RUNNER_TEMP/ci-reader-result/live" \

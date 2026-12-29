@@ -39,8 +39,28 @@ def expectation(root: Path) -> dict:
     return expected
 
 
+def live_expectation(root: Path) -> dict:
+    """Pin PR evidence separately so historical offline consumers remain stable."""
+    e = expectation(root)
+    e.update(run_id=52482505465, source_sha='24ae79a713461b582ba77d45d8cf3a31bbf62bd3',
+             source_tree='2a337830d063f6f16cede6c778a30afcb9000dd8')
+    pins = {
+        'py312': (162360345312, 18128193259, 'ee1437d4cab4c799471a1f9aa9877b0f5970d848705e09e8584858cb4fd796f4'),
+        'py313': (162360345653, 18126969311, 'e4918122131359a55fd8860ad212cd9a349256191577a1aa541fa731e2dafa28'),
+    }
+    for job in e['jobs']:
+        jid, aid, digest = pins[job['slot']]
+        job.update(job_id=jid, artifact_id=aid, archive_sha256=digest,
+                   artifact_name=f"ha1-ci-{e['run_id']}-1-py{job['python_prefix']}")
+    return e
+
+
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--live', action='store_true')
+    build = live_expectation if parser.parse_args().live else expectation
     try:
-        print(json.dumps(expectation(Path(__file__).resolve().parents[3]), indent=2))
+        print(json.dumps(build(Path(__file__).resolve().parents[3]), indent=2))
     except (OSError,ValueError,KeyError):
         raise SystemExit('SMOKE_EXPECTATION_UNAVAILABLE')
