@@ -348,6 +348,12 @@ responsibility_accepted = false
 
 Family contract не означает, что planned Game Companion runtime interfaces уже реализованы, что KONTUR активирован или что полевая проверка доказывает production readiness.
 
+## Исследовательские отчёты
+
+- [Matawaka / UU-AAP: итог работы и исследование рынка — 16 ноября 2026](research/market/2026-11-16/README.md): PDF и Markdown на русском языке, результаты UU Society v1.0–v1.2, сравнение 18 решений и компонентов, первичные источники, ограничения и план сравнительного пилота. Это датированный исследовательский срез; он не подтверждает коммерческую уникальность и не меняет conformance протокола.
+
+- [Переносимое evidence действия / Сравнительный replay-пилот v0.1](protocols/integration/ai-gateway/replay-pilot/v0.1/README.ru.md): синтетический экспорт и offline-проверка, сохранённые отрицательные результаты и протокол будущего сравнения. Внутренний replay готов; внешние operator/vendor/customer evidence ожидаются.
+
 ## IP-граница
 
 Заявитель сообщил о подаче заявки на выбранный программный объект Core. Публичный репозиторий пока не связывает фактическую квитанцию подачи и не утверждает государственную регистрацию.
@@ -396,3 +402,4 @@ Family contract не означает, что planned Game Companion runtime int
 16. [`proposals/uu-verified/v0.1/README.ru.md`](proposals/uu-verified/v0.1/README.ru.md) — UU, проект доказательного подтверждения UU VERIFIED и бэклог его разработки.
 
 Для нормативной и machine-readable проверки используйте канонические английские документы, schemas, validators и receipts, на которые ссылаются эти страницы.
+
