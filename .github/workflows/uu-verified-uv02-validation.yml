@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          expected='2878eead51f5da22a54d120d196d8a03646df516'
+          expected='444ebb6c43c351a66568930d9ce794142319b062'
           event_base='${{ github.event.pull_request.base.sha }}'
           if [ -n "$event_base" ] && [ "$event_base" != "$expected" ]; then
             echo "UV-01 predecessor moved: expected $expected, observed $event_base" >&2
