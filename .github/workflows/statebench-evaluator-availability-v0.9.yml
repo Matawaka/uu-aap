@@ -146,10 +146,9 @@ jobs:
         run: |
           set -euo pipefail
           expected='46a70e83f56c33f07a1c5d43fbe1ec49fb2465b3'
-          event_base='${{ github.event.pull_request.base.sha }}'
-          if [ -n "$event_base" ] && [ "$event_base" != "$expected" ]; then
-            echo "v0.9 predecessor moved: expected $expected, observed $event_base" >&2
-            exit 1
+          test "$(git rev-parse HEAD:research/related-work-novelty-boundary-2025-2026/v0.9)" = 'd409b43debc532a1423092200661b8a823990eda'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --exit-code "$expected" HEAD^1 -- research/related-work-novelty-boundary-2025-2026/v0.1 research/related-work-novelty-boundary-2025-2026/v0.2 research/related-work-novelty-boundary-2025-2026/v0.3 research/related-work-novelty-boundary-2025-2026/v0.4 research/related-work-novelty-boundary-2025-2026/v0.5 research/related-work-novelty-boundary-2025-2026/v0.6 research/related-work-novelty-boundary-2025-2026/v0.7 research/related-work-novelty-boundary-2025-2026/v0.8
           fi
           git cat-file -e "$expected^{commit}"
           observed_tree="$(git rev-parse "$expected:research/related-work-novelty-boundary-2025-2026/v0.8")"
@@ -160,6 +159,7 @@ jobs:
         run: |
           set -euo pipefail
           base='46a70e83f56c33f07a1c5d43fbe1ec49fb2465b3'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base=$(git rev-parse HEAD^1); fi
           mapfile -t changed < <(git diff --name-only "$base" HEAD)
           for path in "${changed[@]}"; do
             case "$path" in
@@ -178,6 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           base='46a70e83f56c33f07a1c5d43fbe1ec49fb2465b3'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base=$(git rev-parse HEAD^1); fi
           if ! git diff --quiet "$base" HEAD -- research/related-work-novelty-boundary-2025-2026/v0.1 research/related-work-novelty-boundary-2025-2026/v0.2 research/related-work-novelty-boundary-2025-2026/v0.3 research/related-work-novelty-boundary-2025-2026/v0.4 research/related-work-novelty-boundary-2025-2026/v0.5 research/related-work-novelty-boundary-2025-2026/v0.6 research/related-work-novelty-boundary-2025-2026/v0.7 research/related-work-novelty-boundary-2025-2026/v0.8; then
             echo 'v0.9 attempted to rewrite frozen predecessor research evidence' >&2
             exit 1
