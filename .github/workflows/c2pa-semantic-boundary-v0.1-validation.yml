@@ -3,11 +3,13 @@ name: C2PA Semantic Boundary v0.1
 on:
   pull_request:
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'scripts/c2pa-semantic-boundary/**'
       - '.github/workflows/c2pa-semantic-boundary-v0.1-validation.yml'
   push:
     branches: [main]
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'scripts/c2pa-semantic-boundary/**'
       - '.github/workflows/c2pa-semantic-boundary-v0.1-validation.yml'
   workflow_dispatch:

@@ -3,12 +3,14 @@ name: C2PA External Reference v0.1
 on:
   pull_request:
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'scripts/c2pa-external-reference/**'
       - 'scripts/c2pa-semantic-boundary/check-live-report.js'
       - '.github/workflows/c2pa-external-reference-v0.1-validation.yml'
   push:
     branches: [main]
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'scripts/c2pa-external-reference/**'
       - 'scripts/c2pa-semantic-boundary/check-live-report.js'
       - '.github/workflows/c2pa-external-reference-v0.1-validation.yml'

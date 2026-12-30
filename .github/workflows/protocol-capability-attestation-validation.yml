@@ -3,6 +3,7 @@ name: Protocol capability attestation validation
 on:
   pull_request:
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - "protocols/attestation/**"
       - "protocols/registry/**"
       - "protocols/ccrp/**"
@@ -14,6 +15,7 @@ on:
     branches:
       - main
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - "protocols/attestation/**"
       - "protocols/registry/**"
       - "protocols/ccrp/**"

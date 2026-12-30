@@ -1,8 +1,27 @@
 # UU-AAP Ecosystem Roadmap
 
-**Status:** reusable-runtime/tooling convergence after byte-stable receipt-runtime extraction and first consumer-specific substitution proof  
-**Current evidence baseline:** `5d9d9e0faf35230ede54e8f49c71e049311b7e4a` (Receipt Runtime SDK v0.1, PR #644)  
-**Current reusable-tooling increment:** Issue #645 / PR #646  
+## P0 integration · 30 December 2026
+
+The next engineering decision is whether an independent consumer can reproduce Core outcomes from the published contract alone. T1–T5 are complete within their stated scopes. The [earlier roadmap marker](docs/ROADMAP-CURRENT.md) remains pinned for historical audits. This update records subsequent work without changing those receipts.
+
+| Priority | Evidence available | Exit criterion |
+| --- | --- | --- |
+| 1. Independent Core implementation | [Fixed-fixture validator](protocols/core/v0.1/) and [technical guide](docs/core/UU-AAP-Core-VALIDATOR-v0.1.ru.md) | Give a second implementation the public schema and vectors. Compare accepted identities, rejections and non-effects. Record mismatches before changing either implementation. |
+| 2. Durable verification | [HA-1](https://github.com/Matawaka/uu-aap/pull/1013), [CI Evidence Reader](tools/ci_evidence_reader/v0_1/) and [P0 verification record](docs/roadmaps/P0-VERIFICATION.md) | Replay with independent custody after hosted artifacts expire. Distinguish missing evidence, byte drift and a failed experiment. |
+| 3. Authorization research | [IPB pilot](schemas/ecosystem/uu-society/v0.1/personal_anchor_trials/ipb-v0.1/conclusion.md) distinguished 20/20 synthetic pairs per route. The unchanged projection distinguished 3/20 under the new oracle. | Repeat on independently authored cases. Compare demand against existing protocols before the human architecture lead decides D01–D06. [OAP Phase 0](research/oap/2026-11-19/README.ru.md) remains research only. |
+| 4. UU VERIFIED | [UV-02](proposals/uu-verified/v0.1/uv02/profile.json) is a draft candidate. [Animation files](assets/uu-verified/animation/v0.1/) are artwork. | Under [#1000](https://github.com/Matawaka/uu-aap/issues/1000), build the UV-03 evidence bundle, then run UV-04 independent replay and negative tests. Issuance, revocation and appeals require separate governance. |
+| 5. C2PA and field pilots | [External review kit](docs/outreach/C2PA-UU-AAP-INTEROPERABILITY-BRIEF-v0.1.md), [Swift reassessment](https://github.com/Matawaka/uu-aap/pull/1011), [signed matrix](https://github.com/Matawaka/uu-aap/pull/1019), [workshop intermediary](applications/neural-intermediary/v0.1/) | Obtain independent replay and preserve SDK limitations. Measure errors, disclosure and operating cost in bounded pilots. Keep KONTUR outside Core. |
+
+### Research and release boundaries
+
+The [v0.1–v0.19 archive](research/related-work-novelty-boundary-2025-2026/) preserves original experiment trees. The [v0.13 result](research/related-work-novelty-boundary-2025-2026/v0.13/STATUS.md) remains blocked. [v0.19](research/related-work-novelty-boundary-2025-2026/v0.19/STATUS.md) covers a single synthetic response per request. Upstream Task and metric remain NONPASS. No model performance, novelty or production qualification follows.
+
+[RC v0.5](tooling/release-candidate-checkpoint/v0.5/README.md) recorded `RELEASE_CANDIDATE_EXTERNAL_EVIDENCE_PENDING` for its specific revision. [Core Pilot 002 Run 001](pilots/core-pilot-002/run-001/result/v0.1/result.json) subsequently reached the follow-up stage and informed responsibility stages B+C. Reviewer independence remains unestablished. A new release decision requires fresh public review evidence, current governance review and an explicit account of cross-SDK limits. This integration grants no release, tag, certification or runtime authority.
+
+## Historical engineering baseline
+
+**Receipt runtime baseline:** `5d9d9e0faf35230ede54e8f49c71e049311b7e4a` (Receipt Runtime SDK v0.1, PR #644)  
+**Completed reusable-tooling increment:** Issue #645 / PR #646  
 **Stable semantic substrate:** [`protocols/core/v0.1/`](protocols/core/v0.1/)  
 **Component metadata:** [`tooling/component-manifest/v0.1/`](tooling/component-manifest/v0.1/)  
 **Dependency/impact:** [`tooling/dependency-impact/v0.1/`](tooling/dependency-impact/v0.1/)  
@@ -426,7 +445,7 @@ Current Dependency Graph != Historical Evidence Graph
 
 T4 did **not** extract frontier, predecessor, non-effect, storage or schema semantics. Those helpers still require separate independent repetition evidence.
 
-### T5 — Implementation Substitution Assessment v0.1 — CURRENT (#645 / PR #646)
+### T5 — Implementation Substitution Assessment v0.1 — COMPLETED (#645 / PR #646)
 
 Purpose: turn already-existing evidence into a bounded, consumer-specific replacement decision without confusing compatibility, selection or execution with substitution.
 
@@ -669,7 +688,7 @@ Substitution Evidence != Selection Or Activation
 - Historical workflow evolution must preserve addressability of old evidence rather than pretending old CI never existed.
 - Deprecation remains append-only with preserved historical meaning.
 
-## 9. Near-term merge sequence
+## 9. Convergence milestones and remaining work
 
 1. **Completed:** Component Manifest v0.1 (#631/#632).
 2. **Completed:** Dependency / Impact Graph v0.1 (#633/#634).
@@ -678,13 +697,13 @@ Substitution Evidence != Selection Or Activation
 5. **Completed:** Historical-vs-Generated Execution Evidence Parity v0.1 (#639/#640).
 6. **Completed:** Bounded CI Migration Gate v0.1 for one five-command Marketer Pessimist predecessor block (#641/#642).
 7. **Completed:** Receipt Runtime SDK v0.1 with two independent profile-dispatched differential consumers (#643/#644).
-8. **Current:** Implementation Substitution Assessment v0.1 with two real narrow-scope T4 consumer assessments (#645 / PR #646).
+8. **Completed:** Implementation Substitution Assessment v0.1 with two real narrow-scope T4 consumer assessments (#645 / PR #646).
 9. Expand substitution beyond `FUNCTION | INTERFACE` only after separate whole-component evidence exists; do not infer it from T5 v0.1 success.
 10. Expand receipt-runtime helpers only when two independent components prove the exact repeated operation; do not generalize from adjacent code alone.
 11. Expand manifests only when required by concrete proofs; do not mass-migrate repository metadata.
 12. Evaluate Human Decision Gate and Observation/Provenance extraction from independent real consumers.
 13. Add generic provenance-store candidate only after common storage/replay requirements are demonstrated.
-14. Re-evaluate ecosystem release-candidate readiness after T5 merge and explicit security/privacy/accessibility/contestability review.
+14. Reassess release readiness against a named revision after independent review of security, privacy, accessibility and contestability.
 
 Each item remains a separate review/merge gate. No item automatically authorizes its successor.
 

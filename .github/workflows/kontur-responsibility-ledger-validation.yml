@@ -3,6 +3,7 @@ name: KONTUR Durable Responsibility Ledger validation
 on:
   pull_request:
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - "server/kontur/**"
       - "protocols/registry/**"
       - "proposals/ccrp/**"
@@ -12,6 +13,7 @@ on:
     branches:
       - main
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - "server/kontur/**"
       - "protocols/registry/**"
       - "proposals/ccrp/**"
