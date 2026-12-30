@@ -25,7 +25,21 @@ jobs:
           BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
         run: |
           git diff --exit-code --no-renames --diff-filter=DMRT "$BEFORE" HEAD -- research/related-work-novelty-boundary-2025-2026/
-      - run: python -B tooling/p0/verify_archive.py
+      - run: python -B tooling/p0/verify_archive.py 19
+      - name: Validate historical research contracts and receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=research/related-work-novelty-boundary-2025-2026
+          for n in {1..11}; do
+            for file in "$root/v0.$n"/{test_*,validate_*}.py; do
+              if [ -f "$file" ]; then python -B "$file"; fi
+            done
+          done
+          for n in {12..19}; do
+            if [ "$n" -gt 12 ]; then python -B "$root/v0.$n/gate.py" self-test; fi
+            python -B "$root/v0.$n/validate_qualification.py" --self-test
+          done
       - run: node protocols/core/v0.1/validate-core.js
       - name: Offline evidence reader
         run: |

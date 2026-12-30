@@ -3,6 +3,7 @@ name: ConsequenceObservation Source Adapter validation
 on:
   pull_request:
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'protocols/integration/v0.1/**'
       - '.github/workflows/consequence-observation-source-adapter-validation.yml'
       - 'protocols/registry/**'
@@ -10,6 +11,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'protocols/integration/v0.1/**'
       - '.github/workflows/consequence-observation-source-adapter-validation.yml'
       - 'protocols/registry/**'

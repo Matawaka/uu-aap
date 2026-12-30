@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main, 'design/harness-assurance-*']
     paths:
+      - 'docs/roadmaps/P0-VERIFICATION.md'
       - 'tools/ci_evidence_reader/**'
       - '.github/workflows/ci-evidence-reader-v0.1.yml'
 
