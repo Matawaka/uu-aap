@@ -23,11 +23,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install jsonschema==4.26.0
-      - name: Parse all protocol schemas
-        run: |
-          python - <<'PY'
-          import json, pathlib
-          for path in pathlib.Path('protocols').rglob('*.schema.json'):
-              json.loads(path.read_bytes())
-          PY
       - run: python -B tooling/p0/check_schemas.py
