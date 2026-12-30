@@ -1,0 +1,51 @@
+{
+  "observed_date": "2026-12-18",
+  "node": "24.24.0",
+  "scope": "local corrected configuration; timings exclude transport and predecessor execution",
+  "timings": {
+    "A_ROLE": {
+      "n": 80,
+      "p50_ns": 6715,
+      "p95_ns": 57436,
+      "p99_ns": 2677253
+    },
+    "B_INTEGRITY": {
+      "n": 80,
+      "p50_ns": 9675,
+      "p95_ns": 20498,
+      "p99_ns": 2383544
+    },
+    "C_PROVENANCE": {
+      "n": 80,
+      "p50_ns": 13247,
+      "p95_ns": 46633,
+      "p99_ns": 164401
+    },
+    "D_IPB": {
+      "n": 80,
+      "p50_ns": 32862,
+      "p95_ns": 120190,
+      "p99_ns": 1251305
+    },
+    "E_EXISTING": {
+      "n": 80,
+      "p50_ns": 454,
+      "p95_ns": 2017,
+      "p99_ns": 9192
+    }
+  },
+  "baseline": {
+    "agent_tests_passed": 18,
+    "consumer_tests_passed": 10,
+    "lifecycle_test_entries_passed": 24,
+    "lifecycle_arms_matched": 32,
+    "consumer_comparisons": 42,
+    "consumer_single_arm_replays": 84,
+    "consumer_comparison_replays": 42,
+    "consumer_cross_route_replays": 84,
+    "component_manifest_valid": true,
+    "mcp_example_completed": true
+  },
+  "corrected_candidate_tests_passed": 5,
+  "corrected_reference_exact_reproduction": true
+}
