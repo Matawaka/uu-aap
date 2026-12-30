@@ -1,0 +1,38 @@
+name: P0 archive integrity and offline regression
+on:
+  pull_request:
+    branches: [main]
+    paths: &paths
+      - 'research/related-work-novelty-boundary-2025-2026/**'
+      - 'tooling/p0/verify_archive.py'
+      - '.github/workflows/p0-archive.yml'
+      - 'ROADMAP.md'
+  push:
+    branches: [main]
+    paths: *paths
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject removals and changes to existing research data
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          git diff --exit-code --no-renames --diff-filter=DMRT "$BEFORE" HEAD -- research/related-work-novelty-boundary-2025-2026/
+      - run: python -B tooling/p0/verify_archive.py
+      - run: node protocols/core/v0.1/validate-core.js
+      - name: Offline evidence reader
+        run: |
+          for test in test_reader test_collection test_cross_run; do
+            python -I -B "tools/ci_evidence_reader/v0_1/$test.py"
+          done
+      - name: Check delivery media and clean checkout
+        run: |
+          python -B assets/uu-verified/animation/v0.1/source/verify_package.py
+          test -z "$(git status --porcelain)"
