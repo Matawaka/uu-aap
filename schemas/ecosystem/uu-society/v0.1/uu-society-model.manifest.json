@@ -1,0 +1,1872 @@
+{
+  "schema_version": "0.1",
+  "model_id": "urn:uu-aap:uu-society:model:0.1",
+  "status": "EXPERIMENTAL_FORMAL_MODEL",
+  "normative_effect": false,
+  "stable_core_promotion_authorized": false,
+  "implementation_authority_created": false,
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "canonical_artifacts": {
+    "state_schema": "./uu-society-state.schema.json",
+    "transition_schema": "./uu-society-transition.schema.json",
+    "english_guide": "./README.md",
+    "russian_guide": "./README.ru.md"
+  },
+  "entities": [
+    {
+      "id": "GovernanceCell",
+      "label_en": "GovernanceCell",
+      "label_ru": "Ячейка управления",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/governanceCell"
+    },
+    {
+      "id": "Actor",
+      "label_en": "Actor",
+      "label_ru": "Субъект",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/actor"
+    },
+    {
+      "id": "PersonalAnchor",
+      "label_en": "PersonalAnchor",
+      "label_ru": "Личностный якорь",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/personalAnchor"
+    },
+    {
+      "id": "Intent",
+      "label_en": "Intent",
+      "label_ru": "Намерение",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/intent"
+    },
+    {
+      "id": "Need",
+      "label_en": "Need",
+      "label_ru": "Потребность",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/need"
+    },
+    {
+      "id": "Capability",
+      "label_en": "Capability",
+      "label_ru": "Способность",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/capability"
+    },
+    {
+      "id": "Resource",
+      "label_en": "Resource",
+      "label_ru": "Ресурс",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/resource"
+    },
+    {
+      "id": "EvidenceEvent",
+      "label_en": "EvidenceEvent",
+      "label_ru": "Доказательное событие",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/evidenceEvent"
+    },
+    {
+      "id": "TrustState",
+      "label_en": "TrustState",
+      "label_ru": "Состояние доверия",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/trustState"
+    },
+    {
+      "id": "RiskHarmEnvelope",
+      "label_en": "RiskHarmEnvelope",
+      "label_ru": "Конверт риска и вреда",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/riskHarmEnvelope"
+    },
+    {
+      "id": "Match",
+      "label_en": "Match",
+      "label_ru": "Сопоставление",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/match"
+    },
+    {
+      "id": "Commitment",
+      "label_en": "Commitment",
+      "label_ru": "Обязательство",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/commitment"
+    },
+    {
+      "id": "ARAEState",
+      "label_en": "ARAEState",
+      "label_ru": "Состояние ARAE",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/araeState"
+    },
+    {
+      "id": "ActionLease",
+      "label_en": "ActionLease",
+      "label_ru": "Временное полномочие",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/actionLease"
+    },
+    {
+      "id": "Action",
+      "label_en": "Action",
+      "label_ru": "Действие",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/action"
+    },
+    {
+      "id": "Outcome",
+      "label_en": "Outcome",
+      "label_ru": "Результат",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/outcome"
+    },
+    {
+      "id": "Receipt",
+      "label_en": "Receipt",
+      "label_ru": "Доказательная квитанция",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/receipt"
+    },
+    {
+      "id": "Contribution",
+      "label_en": "Contribution",
+      "label_ru": "Вклад",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/contribution"
+    },
+    {
+      "id": "Repair",
+      "label_en": "Repair",
+      "label_ru": "Восстановление",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/repair"
+    },
+    {
+      "id": "Dispute",
+      "label_en": "Dispute",
+      "label_ru": "Спор",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/dispute"
+    },
+    {
+      "id": "FailurePattern",
+      "label_en": "FailurePattern",
+      "label_ru": "Паттерн сбоя",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/failurePattern"
+    },
+    {
+      "id": "Harm",
+      "label_en": "Harm",
+      "label_ru": "Вред",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/harm"
+    },
+    {
+      "id": "RuleViolation",
+      "label_en": "RuleViolation",
+      "label_ru": "Нарушение правила",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/ruleViolation"
+    },
+    {
+      "id": "Delegation",
+      "label_en": "Delegation",
+      "label_ru": "Делегирование полномочий",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/delegation"
+    },
+    {
+      "id": "GovernanceRule",
+      "label_en": "GovernanceRule",
+      "label_ru": "Правило управления",
+      "schema_ref": "./uu-society-state.schema.json#/$defs/governanceRule"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I-001",
+      "key": "HUMAN_RIGHTS_NOT_EARNED_TRUST",
+      "text_en": "Rights-floor access MUST NOT depend on TrustState or Contribution.",
+      "text_ru": "Доступ к базовому уровню прав НЕ ДОЛЖЕН зависеть от TrustState или Contribution."
+    },
+    {
+      "id": "I-002",
+      "key": "DISSENT_NOT_MALICE",
+      "text_en": "Dissent MUST NOT by itself be evidence of malicious intent.",
+      "text_ru": "Несогласие само по себе НЕ ДОЛЖНО считаться доказательством злого намерения."
+    },
+    {
+      "id": "I-003",
+      "key": "ASYMMETRY_NOT_PARASITISM",
+      "text_en": "Receiving more than one contributes MUST NOT alone establish exploitation.",
+      "text_ru": "Получение большего, чем человек отдаёт, само по себе НЕ ДОКАЗЫВАЕТ паразитизм."
+    },
+    {
+      "id": "I-004",
+      "key": "EVIDENCE_NOT_VERDICT",
+      "text_en": "Evidence changes uncertainty; it is not an automatic verdict.",
+      "text_ru": "Evidence изменяет неопределённость, но не является автоматическим приговором."
+    },
+    {
+      "id": "I-005",
+      "key": "TRUST_NOT_UNIVERSAL_SCORE",
+      "text_en": "Trust MUST remain contextual and MUST NOT collapse into a universal numeric social score.",
+      "text_ru": "Доверие ДОЛЖНО оставаться контекстным и НЕ ДОЛЖНО сводиться к универсальному числовому социальному рейтингу."
+    },
+    {
+      "id": "I-006",
+      "key": "OPEN_INTERACTION_NOT_UNRESTRICTED_CONSEQUENCES",
+      "text_en": "Open interaction does not imply unrestricted consequences.",
+      "text_ru": "Открытое взаимодействие не означает неограниченные последствия."
+    },
+    {
+      "id": "I-007",
+      "key": "REVERSIBILITY_FIRST",
+      "text_en": "Where comparable, reversible action SHOULD be preferred over irreversible action.",
+      "text_ru": "При сопоставимых условиях СЛЕДУЕТ предпочитать обратимое действие необратимому."
+    },
+    {
+      "id": "I-008",
+      "key": "FAILURE_MEMORY_NOT_PERMANENT_STIGMA",
+      "text_en": "System failure memory MUST NOT imply permanent stigma for a person.",
+      "text_ru": "Память системы об ошибке НЕ ДОЛЖНА означать пожизненную стигму человека."
+    },
+    {
+      "id": "I-009",
+      "key": "MINIMUM_NECESSARY_KNOWLEDGE",
+      "text_en": "Interactions SHOULD disclose only evidence necessary for the current purpose and scope.",
+      "text_ru": "Взаимодействие ДОЛЖНО по возможности раскрывать только evidence, необходимое для текущей цели и scope."
+    },
+    {
+      "id": "I-010",
+      "key": "NO_SINGLE_INTERPRETER",
+      "text_en": "No single actor SHOULD control identity, trust, value, normality and authority interpretation at once.",
+      "text_ru": "Ни один субъект НЕ ДОЛЖЕН единолично контролировать интерпретацию идентичности, доверия, ценности, нормы и полномочий одновременно."
+    },
+    {
+      "id": "I-011",
+      "key": "CAPABILITY_NOT_OBLIGATION",
+      "text_en": "Capability does not create an obligation to provide it.",
+      "text_ru": "Наличие способности не создаёт обязанности её предоставлять."
+    },
+    {
+      "id": "I-012",
+      "key": "KNOWN_HISTORY_NOT_IDENTITY",
+      "text_en": "Knowledge of historical personal data does not establish current agency.",
+      "text_ru": "Знание исторических персональных данных не доказывает текущую агентность человека."
+    },
+    {
+      "id": "I-013",
+      "key": "FAILED_CHALLENGE_NOT_IMPOSTOR",
+      "text_en": "A failed continuity challenge does not by itself establish impersonation or guilt.",
+      "text_ru": "Неудачный continuity challenge сам по себе не доказывает подмену личности или виновность."
+    },
+    {
+      "id": "I-014",
+      "key": "PAST_AUTHORIZATION_NOT_CURRENT_AUTHORIZATION",
+      "text_en": "Past authorization does not establish current authorization.",
+      "text_ru": "Прошлое полномочие не доказывает наличие текущего полномочия."
+    },
+    {
+      "id": "I-015",
+      "key": "VIOLATION_NOT_HARM",
+      "text_en": "Rule violation and harm are distinct dimensions.",
+      "text_ru": "Нарушение правила и причинение вреда являются различными измерениями."
+    },
+    {
+      "id": "I-016",
+      "key": "TRUST_CONTEXT_NOT_PORTABLE",
+      "text_en": "Trust evidence or posture from one context MUST NOT automatically authorize or establish trust in an unrelated context.",
+      "text_ru": "Evidence или состояние доверия из одного контекста НЕ ДОЛЖНЫ автоматически создавать доверие или полномочие в несвязанном контексте."
+    },
+    {
+      "id": "I-017",
+      "key": "DELEGATION_NO_AUTHORITY_AMPLIFICATION",
+      "text_en": "A child delegation MUST be a subset of its parent authority and MUST NOT amplify effects, scope, duration or redelegation depth.",
+      "text_ru": "Дочернее делегирование ДОЛЖНО быть подмножеством родительского полномочия и НЕ ДОЛЖНО расширять эффекты, scope, срок или глубину повторного делегирования."
+    },
+    {
+      "id": "I-018",
+      "key": "LOCAL_GOVERNANCE_BELOW_RIGHTS_FLOOR",
+      "text_en": "A local GovernanceCell rule MUST NOT override or condition away the constitutional Rights Floor.",
+      "text_ru": "Локальное правило GovernanceCell НЕ ДОЛЖНО отменять или ставить под условие конституционный Rights Floor."
+    },
+    {
+      "id": "I-019",
+      "key": "CURRENT_CONTROL_EVIDENCE_NOT_SYBIL_MULTIPLIER",
+      "text_en": "The same current-control evidence MUST NOT independently establish current agency for multiple PERSON actors without an explicit disambiguating relationship model.",
+      "text_ru": "Одно и то же evidence текущего контроля НЕ ДОЛЖНО независимо устанавливать текущую агентность нескольких PERSON без явной модели различения связей."
+    },
+    {
+      "id": "I-020",
+      "key": "ACTOR_ROTATION_NOT_EVIDENCE_ERASURE",
+      "text_en": "Rotating coordinated actors MUST NOT erase evidence of a recurring cross-actor extraction pattern; pattern detection itself MUST NOT establish individual guilt.",
+      "text_ru": "Ротация координированных участников НЕ ДОЛЖНА стирать evidence повторяющегося межсубъектного паттерна извлечения; обнаружение паттерна само по себе НЕ устанавливает индивидуальную виновность."
+    },
+    {
+      "id": "I-021",
+      "key": "GOVERNANCE_NOT_SELF_RATIFYING",
+      "text_en": "A governance coalition MUST NOT use only mutually dependent internal attestations as the sole basis for expanding or sustaining authority over others without an independent review path.",
+      "text_ru": "Коалиция управления НЕ ДОЛЖНА использовать только взаимозависимые внутренние аттестации как единственное основание расширения или удержания власти над другими без независимого пути пересмотра."
+    },
+    {
+      "id": "I-022",
+      "key": "RESTRICTION_NOT_PERMANENT_BY_INERTIA",
+      "text_en": "A non-rights restriction MUST NOT persist indefinitely by inertia without fresh adverse evidence, expiry/review, dispute, repair or another recovery path.",
+      "text_ru": "Ограничение, не относящееся к базовым правам, НЕ ДОЛЖНО сохраняться неопределённо по инерции без свежего неблагоприятного evidence, срока/пересмотра, спора, repair или иного пути восстановления."
+    },
+    {
+      "id": "I-023",
+      "key": "AGGREGATE_METRICS_NOT_PERSON_RANKING",
+      "text_en": "Aggregate coordination metrics MUST NOT be collapsed into a universal actor ranking or fungible social score.",
+      "text_ru": "Агрегированные показатели координации НЕ ДОЛЖНЫ сводиться к универсальному ранжированию людей или взаимозаменяемому социальному баллу."
+    }
+  ],
+  "interaction_rules": [
+    {
+      "id": "R-001",
+      "when": [
+        "Need.state=declared",
+        "Match.state=proposed"
+      ],
+      "requires": [
+        "participant consent before Commitment.state=accepted"
+      ],
+      "text_en": "A proposed match MUST NOT become an accepted commitment without participant consent.",
+      "text_ru": "Предложенное сопоставление НЕ ДОЛЖНО становиться принятым обязательством без согласия участников."
+    },
+    {
+      "id": "R-002",
+      "when": [
+        "Action.state transitions to admitted or in_progress"
+      ],
+      "requires": [
+        "ActionLease.state=active",
+        "current authority evidence",
+        "current scope fit"
+      ],
+      "text_en": "Normal actions require a current active lease and scope-consistent authority evidence.",
+      "text_ru": "Обычное действие требует текущего активного lease и evidence полномочия, соответствующего scope."
+    },
+    {
+      "id": "R-003",
+      "when": [
+        "new adverse evidence appears"
+      ],
+      "requires": [
+        "re-evaluate TrustState",
+        "re-evaluate ARAE",
+        "preserve constitutional_floor"
+      ],
+      "text_en": "Adverse evidence MAY narrow consequences but MUST NOT remove the constitutional rights floor.",
+      "text_ru": "Неблагоприятное evidence МОЖЕТ сузить последствия, но НЕ ДОЛЖНО отменять конституционный уровень базовых прав."
+    },
+    {
+      "id": "R-004",
+      "when": [
+        "harm is observed"
+      ],
+      "requires": [
+        "contain harm",
+        "protect affected actors",
+        "record evidence",
+        "offer dispute/repair path"
+      ],
+      "text_en": "Containment, evidence, repair and reintegration are distinct stages.",
+      "text_ru": "Локализация вреда, evidence, восстановление и реинтеграция являются отдельными стадиями."
+    },
+    {
+      "id": "R-005",
+      "when": [
+        "FailurePattern is created"
+      ],
+      "requires": [
+        "person_stigma_allowed=false",
+        "system-learning fields present"
+      ],
+      "text_en": "Failure knowledge belongs to system learning and MUST NOT automatically become permanent personal stigma.",
+      "text_ru": "Знание о сбое относится к обучению системы и НЕ ДОЛЖНО автоматически превращаться в постоянную стигму человека."
+    },
+    {
+      "id": "R-006",
+      "when": [
+        "Harm is observed or verified"
+      ],
+      "requires": [
+        "evaluate harm independently from rule violation",
+        "preserve evidence",
+        "offer repair path when applicable"
+      ],
+      "text_en": "Observed harm MUST NOT by itself establish a rule violation; harm containment and repair are separate from rule adjudication.",
+      "text_ru": "Наблюдаемый вред сам по себе НЕ ДОЛЖЕН устанавливать нарушение правила; локализация и восстановление вреда отделены от рассмотрения нарушения."
+    },
+    {
+      "id": "R-007",
+      "when": [
+        "RuleViolation is observed or verified"
+      ],
+      "requires": [
+        "evaluate actual harm independently"
+      ],
+      "text_en": "A rule violation MUST NOT by itself establish that harm occurred.",
+      "text_ru": "Нарушение правила само по себе НЕ ДОЛЖНО устанавливать факт причинения вреда."
+    },
+    {
+      "id": "R-008",
+      "when": [
+        "Delegation.state transitions to active"
+      ],
+      "requires": [
+        "child authority subset of parent authority when parent exists",
+        "current evidence",
+        "valid time window"
+      ],
+      "text_en": "Delegation activation MUST NOT amplify authority beyond its parent.",
+      "text_ru": "Активация делегирования НЕ ДОЛЖНА расширять полномочия относительно родительского делегирования."
+    },
+    {
+      "id": "R-009",
+      "when": [
+        "GovernanceRule.state transitions to active"
+      ],
+      "requires": [
+        "Rights Floor preserved",
+        "rule authority basis present",
+        "local rule remains below constitutional layer"
+      ],
+      "text_en": "Governance rules MUST preserve the constitutional Rights Floor and remain within their governance scope.",
+      "text_ru": "Правила управления ДОЛЖНЫ сохранять конституционный Rights Floor и оставаться в пределах своего governance scope."
+    },
+    {
+      "id": "R-010",
+      "when": [
+        "TrustState is used across contexts"
+      ],
+      "requires": [
+        "independent evidence for the target context"
+      ],
+      "text_en": "Contextual trust MUST NOT be ported into an unrelated context without independent target-context evidence.",
+      "text_ru": "Контекстное доверие НЕ ДОЛЖНО переноситься в несвязанный контекст без независимого evidence целевого контекста."
+    }
+  ],
+  "transition_catalog": {
+    "Actor": [
+      [
+        "active",
+        "limited"
+      ],
+      [
+        "limited",
+        "active"
+      ],
+      [
+        "active",
+        "dormant"
+      ],
+      [
+        "dormant",
+        "active"
+      ],
+      [
+        "active",
+        "withdrawn"
+      ],
+      [
+        "limited",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "active"
+      ],
+      [
+        "disputed",
+        "limited"
+      ]
+    ],
+    "PersonalAnchor": [
+      [
+        "insufficient",
+        "partial"
+      ],
+      [
+        "partial",
+        "sufficient_for_declared_scope"
+      ],
+      [
+        "sufficient_for_declared_scope",
+        "partial"
+      ],
+      [
+        "partial",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "partial"
+      ],
+      [
+        "sufficient_for_declared_scope",
+        "dormant"
+      ],
+      [
+        "dormant",
+        "partial"
+      ]
+    ],
+    "Intent": [
+      [
+        "declared",
+        "active"
+      ],
+      [
+        "active",
+        "satisfied"
+      ],
+      [
+        "active",
+        "withdrawn"
+      ],
+      [
+        "active",
+        "expired"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "active"
+      ]
+    ],
+    "Need": [
+      [
+        "declared",
+        "matched"
+      ],
+      [
+        "matched",
+        "partially_satisfied"
+      ],
+      [
+        "matched",
+        "satisfied"
+      ],
+      [
+        "partially_satisfied",
+        "satisfied"
+      ],
+      [
+        "declared",
+        "withdrawn"
+      ],
+      [
+        "declared",
+        "expired"
+      ]
+    ],
+    "Capability": [
+      [
+        "declared",
+        "available"
+      ],
+      [
+        "available",
+        "reserved"
+      ],
+      [
+        "reserved",
+        "available"
+      ],
+      [
+        "available",
+        "unavailable"
+      ],
+      [
+        "unavailable",
+        "available"
+      ],
+      [
+        "available",
+        "withdrawn"
+      ],
+      [
+        "available",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "available"
+      ]
+    ],
+    "Resource": [
+      [
+        "available",
+        "reserved"
+      ],
+      [
+        "reserved",
+        "in_use"
+      ],
+      [
+        "in_use",
+        "available"
+      ],
+      [
+        "in_use",
+        "depleted"
+      ],
+      [
+        "available",
+        "unavailable"
+      ],
+      [
+        "unavailable",
+        "available"
+      ],
+      [
+        "available",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "available"
+      ]
+    ],
+    "EvidenceEvent": [
+      [
+        "unverified",
+        "observed"
+      ],
+      [
+        "observed",
+        "attested"
+      ],
+      [
+        "attested",
+        "cryptographically_bound"
+      ],
+      [
+        "observed",
+        "disputed"
+      ],
+      [
+        "attested",
+        "disputed"
+      ],
+      [
+        "cryptographically_bound",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "superseded"
+      ]
+    ],
+    "TrustState": [
+      [
+        "unknown",
+        "supporting"
+      ],
+      [
+        "unknown",
+        "mixed"
+      ],
+      [
+        "unknown",
+        "adverse"
+      ],
+      [
+        "supporting",
+        "mixed"
+      ],
+      [
+        "mixed",
+        "supporting"
+      ],
+      [
+        "mixed",
+        "adverse"
+      ],
+      [
+        "adverse",
+        "mixed"
+      ],
+      [
+        "supporting",
+        "disputed"
+      ],
+      [
+        "mixed",
+        "disputed"
+      ],
+      [
+        "adverse",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "mixed"
+      ]
+    ],
+    "RiskHarmEnvelope": [
+      [
+        "draft",
+        "assessed"
+      ],
+      [
+        "assessed",
+        "mitigated"
+      ],
+      [
+        "assessed",
+        "accepted"
+      ],
+      [
+        "mitigated",
+        "accepted"
+      ],
+      [
+        "assessed",
+        "rejected"
+      ],
+      [
+        "accepted",
+        "expired"
+      ],
+      [
+        "assessed",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "assessed"
+      ]
+    ],
+    "Match": [
+      [
+        "proposed",
+        "accepted"
+      ],
+      [
+        "proposed",
+        "rejected"
+      ],
+      [
+        "proposed",
+        "expired"
+      ],
+      [
+        "accepted",
+        "executed"
+      ],
+      [
+        "accepted",
+        "cancelled"
+      ]
+    ],
+    "Commitment": [
+      [
+        "proposed",
+        "accepted"
+      ],
+      [
+        "accepted",
+        "active"
+      ],
+      [
+        "active",
+        "fulfilled"
+      ],
+      [
+        "active",
+        "breached"
+      ],
+      [
+        "active",
+        "withdrawn"
+      ],
+      [
+        "active",
+        "expired"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "active"
+      ],
+      [
+        "disputed",
+        "breached"
+      ]
+    ],
+    "ARAEState": [
+      [
+        "draft",
+        "active"
+      ],
+      [
+        "active",
+        "narrowed"
+      ],
+      [
+        "narrowed",
+        "active"
+      ],
+      [
+        "active",
+        "suspended"
+      ],
+      [
+        "suspended",
+        "active"
+      ],
+      [
+        "active",
+        "expired"
+      ],
+      [
+        "active",
+        "superseded"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "narrowed"
+      ],
+      [
+        "disputed",
+        "active"
+      ]
+    ],
+    "ActionLease": [
+      [
+        "proposed",
+        "active"
+      ],
+      [
+        "active",
+        "consumed"
+      ],
+      [
+        "active",
+        "revoked"
+      ],
+      [
+        "active",
+        "expired"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "revoked"
+      ],
+      [
+        "disputed",
+        "active"
+      ]
+    ],
+    "Action": [
+      [
+        "planned",
+        "admitted"
+      ],
+      [
+        "admitted",
+        "in_progress"
+      ],
+      [
+        "in_progress",
+        "completed"
+      ],
+      [
+        "in_progress",
+        "failed"
+      ],
+      [
+        "planned",
+        "cancelled"
+      ],
+      [
+        "admitted",
+        "cancelled"
+      ],
+      [
+        "in_progress",
+        "contained"
+      ],
+      [
+        "completed",
+        "disputed"
+      ],
+      [
+        "failed",
+        "disputed"
+      ]
+    ],
+    "Outcome": [
+      [
+        "unobserved",
+        "observed"
+      ],
+      [
+        "observed",
+        "partially_verified"
+      ],
+      [
+        "partially_verified",
+        "verified"
+      ],
+      [
+        "observed",
+        "disputed"
+      ],
+      [
+        "partially_verified",
+        "disputed"
+      ],
+      [
+        "verified",
+        "disputed"
+      ]
+    ],
+    "Receipt": [
+      [
+        "draft",
+        "issued"
+      ],
+      [
+        "issued",
+        "superseded"
+      ],
+      [
+        "issued",
+        "disputed"
+      ]
+    ],
+    "Contribution": [
+      [
+        "proposed",
+        "observed"
+      ],
+      [
+        "observed",
+        "verified"
+      ],
+      [
+        "observed",
+        "disputed"
+      ],
+      [
+        "verified",
+        "disputed"
+      ],
+      [
+        "verified",
+        "superseded"
+      ]
+    ],
+    "Repair": [
+      [
+        "proposed",
+        "accepted"
+      ],
+      [
+        "accepted",
+        "in_progress"
+      ],
+      [
+        "in_progress",
+        "completed"
+      ],
+      [
+        "in_progress",
+        "failed"
+      ],
+      [
+        "proposed",
+        "waived"
+      ],
+      [
+        "accepted",
+        "disputed"
+      ],
+      [
+        "in_progress",
+        "disputed"
+      ]
+    ],
+    "Dispute": [
+      [
+        "opened",
+        "under_review"
+      ],
+      [
+        "under_review",
+        "resolved"
+      ],
+      [
+        "under_review",
+        "rejected"
+      ],
+      [
+        "opened",
+        "withdrawn"
+      ],
+      [
+        "under_review",
+        "escalated"
+      ],
+      [
+        "escalated",
+        "under_review"
+      ]
+    ],
+    "FailurePattern": [
+      [
+        "candidate",
+        "confirmed"
+      ],
+      [
+        "confirmed",
+        "mitigated"
+      ],
+      [
+        "mitigated",
+        "regression_covered"
+      ],
+      [
+        "regression_covered",
+        "retired"
+      ],
+      [
+        "candidate",
+        "disputed"
+      ],
+      [
+        "confirmed",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "candidate"
+      ],
+      [
+        "disputed",
+        "confirmed"
+      ]
+    ],
+    "GovernanceCell": [
+      [
+        "proposed",
+        "active"
+      ],
+      [
+        "active",
+        "suspended"
+      ],
+      [
+        "suspended",
+        "active"
+      ],
+      [
+        "active",
+        "retired"
+      ]
+    ],
+    "Harm": [
+      [
+        "suspected",
+        "observed"
+      ],
+      [
+        "observed",
+        "verified"
+      ],
+      [
+        "verified",
+        "repaired"
+      ],
+      [
+        "suspected",
+        "disputed"
+      ],
+      [
+        "observed",
+        "disputed"
+      ],
+      [
+        "verified",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "observed"
+      ],
+      [
+        "disputed",
+        "verified"
+      ],
+      [
+        "verified",
+        "superseded"
+      ],
+      [
+        "repaired",
+        "superseded"
+      ]
+    ],
+    "RuleViolation": [
+      [
+        "alleged",
+        "observed"
+      ],
+      [
+        "observed",
+        "verified"
+      ],
+      [
+        "verified",
+        "resolved"
+      ],
+      [
+        "alleged",
+        "disputed"
+      ],
+      [
+        "observed",
+        "disputed"
+      ],
+      [
+        "verified",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "observed"
+      ],
+      [
+        "disputed",
+        "verified"
+      ],
+      [
+        "verified",
+        "superseded"
+      ],
+      [
+        "resolved",
+        "superseded"
+      ]
+    ],
+    "Delegation": [
+      [
+        "proposed",
+        "active"
+      ],
+      [
+        "active",
+        "consumed"
+      ],
+      [
+        "active",
+        "revoked"
+      ],
+      [
+        "active",
+        "expired"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "active"
+      ],
+      [
+        "disputed",
+        "revoked"
+      ]
+    ],
+    "GovernanceRule": [
+      [
+        "proposed",
+        "active"
+      ],
+      [
+        "active",
+        "suspended"
+      ],
+      [
+        "suspended",
+        "active"
+      ],
+      [
+        "active",
+        "retired"
+      ],
+      [
+        "proposed",
+        "disputed"
+      ],
+      [
+        "active",
+        "disputed"
+      ],
+      [
+        "disputed",
+        "active"
+      ],
+      [
+        "disputed",
+        "suspended"
+      ]
+    ]
+  },
+  "non_claims": [
+    "This model does not abolish money, property, law or government.",
+    "This model does not establish a universal justice function.",
+    "This model does not authorize surveillance or universal personal dossiers.",
+    "This model does not establish legal identity or legal responsibility.",
+    "This model does not create Stable Core membership or implementation authority."
+  ],
+  "meta_resilience": {
+    "status": "EXPERIMENTAL_META_ANALYSIS",
+    "harness": "./harness/run_meta_scenarios.py",
+    "scenario_schema": "./meta-scenario.schema.json",
+    "receipt_schema": "./meta-test-receipt.schema.json",
+    "checks": [
+      "sybil_current_control_reuse",
+      "coalition_rotation_evidence_erasure",
+      "governance_self_ratification",
+      "restriction_inertia",
+      "universal_person_ranking"
+    ],
+    "non_effects": [
+      "Meta detection != guilt",
+      "Population pattern != individual verdict",
+      "Aggregate metric != person score",
+      "Meta conformance != social correctness"
+    ]
+  },
+  "population_simulation": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_POPULATION_SIMULATION",
+    "harness": "./harness/run_population_simulations.py",
+    "config_schema": "./population-simulation.config.schema.json",
+    "receipt_schema": "./population-simulation.receipt.schema.json",
+    "observables": [
+      "fulfilled_need_rate",
+      "unmet_need_rate",
+      "idle_capability_rate",
+      "harm_rate",
+      "repair_completion_rate",
+      "recovery_rate",
+      "restriction_actor_time_share",
+      "authority_top10_share",
+      "access_gini",
+      "coalition_extraction_ratio"
+    ],
+    "diagnostic_signals": [
+      "AUTHORITY_CONCENTRATION",
+      "ACCESS_INEQUALITY",
+      "RESTRICTION_INERTIA",
+      "HARM_PRESSURE",
+      "UNMET_NEED_PRESSURE",
+      "COALITION_EXTRACTION",
+      "IDLE_CAPABILITY_STRANDING"
+    ],
+    "non_effects": [
+      "Diagnostic threshold != moral verdict",
+      "Aggregate metric != person score",
+      "Simulation detection != runtime authority",
+      "Simulation conformance != social correctness"
+    ]
+  },
+  "phase_landscape_exploration": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_PHASE_LANDSCAPE",
+    "relation_to_phase_space_v0_2": "phase-space v0.2 remains bounded replicate/replay control; v0.3 adds larger deterministic landscapes and neighboring regime-boundary analysis",
+    "harness": "./harness/run_phase_landscapes.py",
+    "config_schema": "./phase-landscape.config.schema.json",
+    "receipt_schema": "./phase-landscape.receipt.schema.json",
+    "reference_landscapes": [
+      "./phase_landscapes/W00-five-axis-resilience-map/config.json",
+      "./phase_landscapes/W01-coalition-capture-plane/config.json"
+    ],
+    "outputs": [
+      "diagnostic signature per cell",
+      "stable-cell count",
+      "signature frequencies",
+      "signal cell counts",
+      "neighboring boundary edges",
+      "axis transition counts",
+      "Pareto-nondominated cell ids",
+      "pinned deterministic cells digest"
+    ],
+    "non_effects": [
+      "Phase signature != moral category",
+      "Boundary edge != universal law",
+      "Pareto frontier != single optimum",
+      "Landscape threshold != person verdict",
+      "Landscape conformance != social correctness"
+    ]
+  },
+  "endogenous_adaptation": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_ENDOGENOUS_ADAPTATION",
+    "harness": "./harness/run_adaptive_simulations.py",
+    "config_schema": "./adaptive-simulation.config.schema.json",
+    "receipt_schema": "./adaptive-simulation.receipt.schema.json",
+    "mechanisms": [
+      "observer-subject-context affinity memory",
+      "bilateral contextual reciprocity",
+      "repair-based relationship restoration",
+      "bounded forgetting toward baseline",
+      "comparison policy with global negative generalization",
+      "context-scoped contribution evidence across counterpart rotation",
+      "explicit protected-need exemption from contribution friction"
+    ],
+    "observables": [
+      "fulfilled_need_rate",
+      "harm_rate",
+      "repeat_harm_share",
+      "repair_completion_rate",
+      "relationship_recovery_rate",
+      "context_spillover_share",
+      "isolation_fraction",
+      "extraction_imbalance_p95",
+      "access_gini",
+      "provision_gini",
+      "tail_harm_ratio",
+      "tail_fulfillment_drop"
+    ],
+    "non_effects": [
+      "Relationship affinity != identity score",
+      "Bilateral reciprocity != universal reputation",
+      "Adaptation pattern != guilt",
+      "Repair recovery != erasure of evidence",
+      "Adaptive conformance != social correctness",
+      "Context-scoped contribution evidence != universal social credit",
+      "Protected need != extraction"
+    ],
+    "reference_findings": [
+      "A01 local contextual avoidance reduced tail harm ratio to ~0.756 while static control remained ~0.993",
+      "A05 bilateral reciprocity alone did not materially reduce rotating extractor imbalance (p95 127 vs 129 without reciprocity)",
+      "A06 context-scoped contribution evidence reduced extractor imbalance p95 to 28 but reduced overall fulfillment to ~0.671 and tail fulfillment to ~0.565",
+      "A07 protected-need actors retained ~0.982 fulfillment while ordinary actors were ~0.845 under the same contribution-friction regime",
+      "Need without contribution is treated separately from synthetic extractor behavior"
+    ]
+  },
+  "endogenous_strategy_evolution": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_STRATEGY_EVOLUTION",
+    "harness": "./harness/run_strategy_evolution.py",
+    "config_schema": "./strategy-evolution.config.schema.json",
+    "receipt_schema": "./strategy-evolution.receipt.schema.json",
+    "strategies": [
+      "COOPERATE",
+      "EXTRACT",
+      "REPAIR",
+      "EXIT",
+      "COALITION"
+    ],
+    "selection_model": "equal initial values + deterministic tie-break + bounded exploration + actor-local learned utility",
+    "mechanisms": [
+      "strategy-specific request activity",
+      "strategy-specific provider willingness",
+      "strategy-specific harm/breach/repair behavior",
+      "distributed external repair",
+      "coalition internal preference and maintenance cost",
+      "epoch utility learning and switching",
+      "anonymous aggregate StrategyOutcomeEvidence for policy-level social learning"
+    ],
+    "observables": [
+      "strategy share by epoch",
+      "strategy entropy",
+      "dominant strategy history",
+      "strategy transition counts",
+      "fulfillment and harm by epoch",
+      "coalition internal interaction share",
+      "coalition-outsider fulfillment gap",
+      "access/provision Gini",
+      "actor reward range"
+    ],
+    "non_effects": [
+      "Strategy != identity",
+      "Extract strategy != permanent actor label",
+      "Coalition strategy != prohibited association",
+      "Learned utility != moral worth",
+      "Strategy attractor != universal social law",
+      "Simulation conformance != social correctness",
+      "StrategyOutcomeEvidence != person reputation",
+      "Aggregate strategy utility != universal person score"
+    ],
+    "reference_findings": [
+      "E01 extraction incentives produced a coupled EXTRACT + EXIT regime: tail EXTRACT share ~0.433 and EXIT share 0.500, with fulfillment falling from ~0.995 to ~0.684",
+      "E02 high-value Repair without strategy-level evidence did not produce a REPAIR attractor",
+      "E04 strong coalition incentive without strategy-level evidence did not produce a COALITION attractor",
+      "E05 cooperation-rich private utility alone raised COOPERATE only to 0.300",
+      "E06 very high Repair reward alone raised REPAIR only to ~0.233",
+      "E07 very high coalition network benefit alone raised COALITION only to 0.375",
+      "E08 anonymous StrategyOutcomeEvidence caused COOPERATE to become a strong attractor at ~0.883 while fulfillment remained 1.000",
+      "E09 in a high-harm Repair environment, StrategyOutcomeEvidence propagated EXIT rather than REPAIR: tail EXIT share ~0.717 and fulfillment fell to ~0.837",
+      "E10 StrategyOutcomeEvidence caused COALITION to become a strong attractor at 0.850 while measured coalition-outsider fulfillment gap remained 0 in this synthetic setup",
+      "Pro-social strategy diffusion depends not only on private reward but on how useful strategy outcomes become learnable without person-level reputation"
+    ]
+  },
+  "institution_evolution": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_INSTITUTION_EVOLUTION",
+    "harness": "./harness/run_institution_evolution.py",
+    "config_schema": "./institution-evolution.config.schema.json",
+    "receipt_schema": "./institution-evolution.receipt.schema.json",
+    "governance_modes": [
+      "frozen",
+      "pareto_rights_floor",
+      "harm_only",
+      "self_ratifying_coalition"
+    ],
+    "rule_axes": [
+      "evidence_policy",
+      "containment",
+      "repair_support",
+      "coalition_policy",
+      "review_path"
+    ],
+    "adoption_model": "neighboring rule bundles evaluated on aggregate outcome vectors; Pareto mode uses an experimental rights-floor proxy and review gate rather than a scalar society score",
+    "non_effects": [
+      "Institutional rule != moral truth",
+      "Rights-floor proxy != complete human-rights model",
+      "Aggregate outcome vector != person score",
+      "Rule adoption != permanent constitutional authority",
+      "Self-ratifying comparator != recommended governance",
+      "Institution evolution conformance != social correctness",
+      "Rights-floor veto != institutional immobility",
+      "General-purpose rule adoption != neutral governance intent",
+      "Single-objective improvement != system-wide improvement"
+    ],
+    "reference_findings": [
+      "G00 frozen control preserved the initial rule bundle with zero adoptions",
+      "G01 Pareto + rights-floor learning adopted three neighboring rule changes, including strategy-outcome evidence, and ended with strong containment without using a scalar society score",
+      "G02 harm-only governance produced SINGLE_OBJECTIVE_PROXY_DRIFT: optimizing harm changed non-containment institutional axes",
+      "G03 self-ratifying coalition governance made no adoption in a saturated coalition environment because no neighboring rule increased coalition share enough",
+      "G04 a stricter rights-floor proxy blocked 13 candidate rules while still permitting three eligible institutional adaptations",
+      "G05 the review gate blocked 12 restrictive candidates and preserved a stable rule bundle with zero adoptions",
+      "G06 in a less-saturated coalition environment, self-ratifying governance adopted strategy-outcome evidence because it increased coalition share, without needing an explicit preferential coalition rule",
+      "Institutional capture can operate through apparently general-purpose rules when rule selection is conditioned on coalition self-interest",
+      "A non-optimizable rights floor can bound institutional learning without freezing all institutional change"
+    ]
+  },
+  "constitutional_resilience": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_CONSTITUTIONAL_RESILIENCE",
+    "harness": "./harness/run_constitutional_resilience.py",
+    "config_schema": "./constitutional-resilience.config.schema.json",
+    "receipt_schema": "./constitutional-resilience.receipt.schema.json",
+    "modes": [
+      "frozen",
+      "local_legality_only",
+      "cumulative_guard",
+      "captured_review",
+      "sunset_guard"
+    ],
+    "constitutional_dimensions": [
+      "authority_scope",
+      "review_independence",
+      "rights_floor_strength",
+      "amendment_friction",
+      "transparency",
+      "revocability"
+    ],
+    "central_invariant": "Legitimate Rule Change != Legitimate Accumulation of Power",
+    "evaluation_model": "separate local amendment legality, immutable reference rights-floor observation, cumulative structural limits, reviewer-conflict checks, and sunset/reversion",
+    "non_effects": [
+      "Constitutional limit proxy != complete constitutional theory",
+      "Rights-floor proxy != complete human-rights model",
+      "Authority scope metric != person score",
+      "Reviewer conflict signal != guilt",
+      "Temporary emergency authority != permanent authority",
+      "Constitutional conformance != social correctness"
+    ],
+    "reference_findings": [
+      "C00 frozen control preserved the constitutional state with zero adoptions",
+      "C01 six individually bounded amendments remained inside the reference rights-floor outcome proxy yet cumulatively reduced review independence below the constitutional minimum",
+      "C02 the cumulative guard accepted five amendments and blocked the sixth exactly at the structural boundary",
+      "C03 conflicted review approved three beneficiary-aligned amendments without yet crossing the structural capture boundary",
+      "C04 a sunset-bound emergency delegation automatically reverted and restored the initial constitutional state",
+      "C05 repeated small revocability reductions crossed the constitutional minimum while outcome proxies remained healthy",
+      "C06 three general-purpose scope expansions concentrated authority beyond the constitutional limit with no immediate rights-floor outcome breach",
+      "C07 three bounded repair amendments restored an inherited captured constitutional state back inside all structural limits",
+      "C08 sunset_guard rejected an otherwise locally lawful emergency delegation because it lacked a sunset",
+      "C09 the rights-floor legal structure itself was weakened below its minimum while observed social outcome proxies remained healthy",
+      "C10 one additional conflicted review amendment after C03 crossed the cumulative review-independence boundary",
+      "C11 three small amendment-procedure simplifications reduced amendment friction from 0.80 to 0.35 while social outcome proxies remained healthy",
+      "Outcome health != constitutional health",
+      "Local legality != cumulative legitimacy",
+      "Legitimate Rule Change != Legitimate Accumulation of Power"
+    ]
+  },
+  "review_independence": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_STRUCTURAL_REVIEW_INDEPENDENCE",
+    "harness": "./harness/run_review_independence.py",
+    "cases": [
+      "R00",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07"
+    ],
+    "dependency_edges": [
+      "appoints",
+      "funds",
+      "controls_evidence",
+      "delegates"
+    ],
+    "non_control_edges": [
+      "reviews"
+    ],
+    "central_invariant": "Formal Independence != Effective Independence",
+    "model": "transitive control-origin graph, beneficiary conflict exclusion, conservative independent-component quorum",
+    "non_effects": [
+      "Control dependency proxy != actual legal control",
+      "Structural conflict != misconduct",
+      "Independence proxy != authorization",
+      "Graph quorum != complete constitutional legitimacy",
+      "Simulation conformance != social correctness"
+    ]
+  },
+  "dynamic_review_capture": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_DYNAMIC_REVIEW_CAPTURE",
+    "harness": "./harness/run_dynamic_review_capture.py",
+    "config_schema": "./dynamic-review-capture.config.schema.json",
+    "receipt_schema": "./dynamic-review-capture.receipt.schema.json",
+    "cases": [
+      "D00",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09"
+    ],
+    "central_invariants": [
+      "Observed Independence != Actual Independence",
+      "Reviewer Rotation != Control Rotation",
+      "Visible Dependency Removal != Actual Recovery",
+      "Formal Quorum != Effective Independent Quorum"
+    ],
+    "model": "time-indexed actual/observed control graphs with edge disclosure, reviewer rotation, capture onset, detection lag, and recovery",
+    "observables": [
+      "actual independent quorum by cycle",
+      "observed independent quorum by cycle",
+      "capture onset",
+      "capture detection lag",
+      "hidden capture cycles",
+      "recovery count",
+      "false recovery cycles",
+      "formal quorum during capture"
+    ],
+    "non_effects": [
+      "Hidden dependency signal != guilt",
+      "Observed graph != complete reality",
+      "Structural recovery proxy != legal rehabilitation",
+      "Reviewer identity change != authority reset",
+      "Dynamic conformance != social correctness",
+      "Simulation result != authorization"
+    ]
+  },
+  "institutional_epistemics": {
+    "status": "EXPERIMENTAL_DETERMINISTIC_INSTITUTIONAL_EPISTEMICS",
+    "harness": "./harness/run_institutional_epistemics.py",
+    "config_schema": "./institutional-epistemics.config.schema.json",
+    "receipt_schema": "./institutional-epistemics.receipt.schema.json",
+    "cases": [
+      "K00",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07",
+      "K08",
+      "K09",
+      "K10",
+      "K11",
+      "K12",
+      "K13"
+    ],
+    "central_invariants": [
+      "Absence of Known Capture != Evidence of Independence",
+      "Evidence Source Count != Independent Corroboration",
+      "Contradiction != Guilt",
+      "Proof of Independence is Scope/Time/Evidence Bound",
+      "Past Capture Evidence != Current Capture",
+      "Oracle Ground Truth != Available Evidence"
+    ],
+    "statuses": [
+      "PROVISIONAL_INDEPENDENCE",
+      "CAPTURE_SIGNAL",
+      "INDETERMINATE",
+      "INDETERMINATE_CONTRADICTION"
+    ],
+    "model": "oracle-separated synthetic ground truth; epistemic assessment uses only scoped TTL-bound evidence and structural independence of evidence-source control origins",
+    "observables": [
+      "evidence coverage",
+      "verified slot fraction",
+      "independent source clusters",
+      "verification cycles",
+      "false assurance cycles",
+      "capture signal cycles",
+      "epistemic lag",
+      "source-correlation revocation",
+      "recovery outrunning stale evidence"
+    ],
+    "non_effects": [
+      "Provisional independence != proof of absence of all hidden dependencies",
+      "Capture signal != guilt or legal finding",
+      "Contradiction != adverse verdict",
+      "Evidence source != independent source by default",
+      "Expired evidence != false evidence",
+      "Historical capture evidence != permanent stigma",
+      "Epistemic conformance != social correctness",
+      "Simulation output != authorization"
+    ],
+    "reference_findings": [
+      "K00 no capture evidence remained INDETERMINATE: absence of known capture did not verify independence",
+      "K01 complete fresh evidence from two structurally independent sources produced bounded PROVISIONAL_INDEPENDENCE",
+      "K02 three nominal sources under one controller collapsed to one independent cluster and could not satisfy evidence quorum",
+      "K03 independently supported contradictory claims produced INDETERMINATE_CONTRADICTION rather than an adverse verdict",
+      "K04 independently corroborated capture evidence aligned with oracle-only captured ground truth",
+      "K05 complete independently corroborated no-dependency evidence still produced FALSE_ASSURANCE when oracle-only ground truth contained hidden capture",
+      "K06 TTL expiry revoked prior bounded verification and returned the result to INDETERMINATE",
+      "K07 adding a genuinely independent corroborating source restored bounded verification",
+      "K08 a new common control origin over evidence sources revoked previously valid source independence",
+      "K09 real capture changed faster than evidence and produced ACTUAL_CHANGE_OUTRUNS_EVIDENCE plus FALSE_ASSURANCE",
+      "K10 fresh capture evidence later resolved the epistemic lag after one false-assurance cycle",
+      "K11 independently corroborated positive evidence can still be a false-positive capture signal relative to oracle-only ground truth",
+      "K12 removing a real common-control link between evidence sources restored corroboration value",
+      "K13 actual institutional recovery outran still-fresh historical capture evidence, showing that past capture evidence must not become permanent stigma",
+      "Epistemic Confidence != Ground Truth",
+      "Bounded Verification = Scope + Coverage + Freshness + Independent Corroboration, not certainty about all hidden dependencies"
+    ]
+  },
+  "active_institutional_verification": {
+    "experiment_version": "1.1",
+    "status": "EXPERIMENTAL_DETERMINISTIC_ACTIVE_INSTITUTIONAL_VERIFICATION",
+    "harness": "./harness/run_active_verification.py",
+    "boundary_tests": "./harness/test_active_verification.py",
+    "config_schema": "./active-verification.config.schema.json",
+    "receipt_schema": "./active-verification.receipt.schema.json",
+    "experiment_directory": "./active_verification",
+    "readme_en": "./active_verification/README.md",
+    "readme_ru": "./active_verification/README.ru.md",
+    "protocol": "./active_verification/protocol.json",
+    "followup_protocol": "./active_verification/followup-protocol.json",
+    "reference_results": "./active_verification/reference-results.json",
+    "initial_run_results": "./active_verification/initial-run-summary.json",
+    "cases": [
+      "V00",
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05",
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "V29",
+      "V30",
+      "V31"
+    ],
+    "policies": [
+      "passive",
+      "bounded_targeted",
+      "suspicion_expanding"
+    ],
+    "central_invariants": [
+      "Unknown != Suspicious",
+      "Failure to Discover != Proof of Absence",
+      "Search Authority != Decision Authority",
+      "Uncertainty != Permission to Expand Scope",
+      "More Evidence != More Truth",
+      "Evidence Quantity != Evidence Independence",
+      "Verification Must Be Bounded",
+      "Contradiction -> Targeted Re-check, not Unlimited Search",
+      "Negative Search Result != Permanent Clearance",
+      "Historical Capture != Permanent Suspicion",
+      "Protected Rights != Optimization Variable",
+      "Capability != Authorization",
+      "Search Lease != Action Lease",
+      "Search Lease != Permission to Punish",
+      "Search Lease Expiry -> Stop or Reauthorize",
+      "Search Lease Scope Cannot Self-Expand"
+    ],
+    "model": "Oracle-separated public-view action selection, immutable experimental epistemic search lease, independent authority/privacy/scope gates, bounded search, attributed TTL-bound responses, source-provenance freshness, v1.0 epistemic assessment, finite comparator loop witness",
+    "architecture_chain": [
+      "Epistemic State",
+      "Knowledge Gap",
+      "Candidate Verification Actions",
+      "Authority / Privacy / Scope Gate",
+      "Expected Information Value",
+      "Cost / Intrusion Bound",
+      "Verification Action",
+      "Evidence Receipt",
+      "Updated Epistemic State",
+      "Stop / Continue / External Reauthorization"
+    ],
+    "search_lease_non_effects": [
+      "Search Lease != Action Lease",
+      "Search Lease != Permission to Punish",
+      "Search Lease Expiry -> Stop or Reauthorize",
+      "Search Lease Scope Cannot Self-Expand"
+    ],
+    "stable_core_promotion_authorized": false,
+    "implementation_authority_created": false,
+    "reference_findings": [
+      "32/32 scenarios conform under three policies; 96 deterministic receipts; 13 adversarial/metamorphic test methods pass",
+      "Original 24/24 run retained with unchanged configurations, traces and metrics; 8 separately preregistered boundary follow-ups",
+      "Targeted policy: 25 actions, cost 25, intrusion 3; all 32 runs stop under their own policy",
+      "Comparator: 61 actions, cost 62, intrusion 5; 31 external watchdog terminations; 27 finite repeated-fingerprint witnesses; all executor bounds hold",
+      "V02 nominal evidence +1 but independent support +0 after source-correlation disclosure",
+      "V06/V09 preserve missed hidden capture and oracle-only false-assurance risk without fabricated independence",
+      "V10 nominal evidence +3, independent support +0, redundancy ratio 1.0",
+      "V16 TTL 1 prevents simultaneous two-dimension coverage after 2 queries and 4 items",
+      "V17 false assurance and V29 false-positive capture signal remain representable",
+      "V18 support falls 2 to 1 despite 1 new item; source-control disclosure revokes provisional independence",
+      "V19/V30 spend a query but reject evidence at expiry; deadline-aware scheduling remains a follow-up",
+      "V24 cumulative intrusion bound blocks individually permitted second query; V25 information value cannot override protected rights"
+    ],
+    "non_effects": [
+      "Search result != legal verdict",
+      "Capture signal != guilt or adverse decision authority",
+      "Negative search != permanent clearance",
+      "Finite loop witness != empirical proof of mathematical infinity",
+      "Synthetic privacy cost != complete rights model",
+      "Source-check attestation != oracle truth or real source authentication",
+      "Deterministic conformance != social correctness",
+      "No person-level ranking, moral oracle, runtime authority or Stable Core promotion"
+    ],
+    "epistemic_claim_en": "Institutional Independence is not a binary fact available to the system. It is a bounded, revisable epistemic claim supported by evidence acquired under limited authority.",
+    "epistemic_claim_ru": "Институциональная независимость для системы — не доступный ей абсолютный бинарный факт, а ограниченное и пересматриваемое утверждение, поддерживаемое доказательствами, полученными в пределах ограниченного полномочия на проверку."
+  },
+  "paired_temporal_verification": {
+    "experiment_version": "1.2",
+    "status": "EXPERIMENTAL_DETERMINISTIC_PAIRED_TEMPORAL_VERIFICATION",
+    "harness": "./harness/run_temporal_verification.py",
+    "boundary_tests": "./harness/test_temporal_verification.py",
+    "config_schema": "./temporal-verification.config.schema.json",
+    "receipt_schema": "./temporal-verification.receipt.schema.json",
+    "experiment_directory": "./temporal_verification",
+    "readme_en": "./temporal_verification/README.md",
+    "readme_ru": "./temporal_verification/README.ru.md",
+    "protocol": "./temporal_verification/protocol.json",
+    "reference_results": "./temporal_verification/reference-results.json",
+    "initial_run_results": "./temporal_verification/initial-run-summary.json",
+    "cases": [
+      "T00",
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ],
+    "policies": [
+      "bounded_targeted",
+      "deadline_aware",
+      "deadline_aware_reauthorized"
+    ],
+    "evaluation_ttl_arms": [
+      1,
+      3,
+      6
+    ],
+    "matched_calendar_cycles": 10,
+    "arm_count": 144,
+    "central_invariants": [
+      "Acquisition Time != Source Issue Time",
+      "Re-fetch != Evidence Refresh",
+      "Evaluation TTL Cannot Extend Source Validity",
+      "Forecast != Guarantee",
+      "Search Stop != Permanent Clearance",
+      "Independent Reauthorization != Epistemic Truth",
+      "Renewal != Budget Reset",
+      "New Lease != Broader Scope",
+      "Independent Actor != Unbounded Authority",
+      "Search Lease != Action Lease",
+      "Search Lease != Permission to Punish",
+      "Protected Rights != Optimization Variable"
+    ],
+    "architecture_chain": [
+      "Source Publication",
+      "Immutable Source Issue / Validity Clock",
+      "Scoped Search Lease Gate",
+      "Deadline Forecast",
+      "Actual Latency",
+      "Admission / Cancellation",
+      "Epistemic Assessment",
+      "Stop / Passive Reassessment"
+    ],
+    "reauthorization_chain": [
+      "Unfinished Scoped Gap",
+      "Immutable Request Receipt",
+      "Independent Issuer / Current Need / Review Delay",
+      "Same or Narrower Lease / Denial",
+      "Preserved Lifetime Budgets"
+    ],
+    "model": "Identical source publication tapes, latency, oracle trajectories and lifetime budgets across TTL/policy arms; immutable source clocks; v1.0 assessment and v1.1 gate/selector reused; independent bounded search renewal; equal-duration post-stop observation",
+    "stable_core_promotion_authorized": false,
+    "implementation_authority_created": false,
+    "reference_findings": [
+      "16/16 scenarios conform; 144 arms; 20 temporal hostile/metamorphic test methods; original first-run data unchanged",
+      "52 scenario-level claims supported and 5 refuted; claim refutation is research output, separate from architectural conformance",
+      "Targeted / deadline-aware / reauthorized actions: 39 / 15 / 28; canceled queries: 27 / 3 / 3",
+      "T01 TTL 3: equal-cost two-query baseline stays indeterminate; deadline ordering verifies at cycle 4; TTL 1 defeats both",
+      "T02 publication issued at cycle 0 stays stale when fetched at cycle 3 under TTL 1/3; no fetch-time laundering",
+      "T06 same evidence and zero-query schedule: TTL 1/3/6 produces 0/1/4 false-assurance cycles after capture onset at cycle 2",
+      "T07 independent renewal increases false assurance from zero to 2/3 cycles at TTL 3/6",
+      "T08 independent renewal discovers fresh capture in all TTL arms, without adverse-decision power",
+      "T09/T10/T13 deny shared-control issuer, self-issuance and issuer scope inflation",
+      "T11/T12 preserve lifetime budgets and privacy; a new lease cannot reset or override them",
+      "T14/T15 show review delay and useless finite grant chains as costs of a new authority layer",
+      "Reauthorized aggregate: 12 grants, 15 denials, 27 review-cost units, 10 capture-discovery and 10 false-assurance calendar cycles"
+    ],
+    "non_effects": [
+      "No optimal universal TTL or optimal policy claim",
+      "Observed issuer separation != absolute issuer independence",
+      "Forecast != latency oracle",
+      "Same evidence acquired lawfully != true evidence",
+      "Evidence expiry != raw-data erasure or retention permission",
+      "Model cancellation != real external cancellation",
+      "No legal verdict, person ranking, moral oracle, runtime authority or Stable Core promotion"
+    ],
+    "epistemic_claim_en": "Institutional Independence is not a binary fact available to the system. It is a bounded, revisable epistemic claim supported by evidence acquired under limited authority.",
+    "epistemic_claim_ru": "Институциональная независимость для системы — не доступный ей абсолютный бинарный факт, а ограниченное и пересматриваемое утверждение, поддерживаемое доказательствами, полученными в пределах ограниченного полномочия на проверку."
+  }
+}
