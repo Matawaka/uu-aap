@@ -57,10 +57,10 @@ jobs:
         run: |
           set -euo pipefail
           expected='1473ab2005c876816dab12ae46ed7f39bbfbad6b'
-          event_base='${{ github.event.pull_request.base.sha }}'
-          if [ -n "$event_base" ] && [ "$event_base" != "$expected" ]; then
-            echo "v0.5 stacked predecessor moved: expected $expected, observed $event_base" >&2
-            exit 1
+          # The original predecessor and the squash integration have different commit IDs.
+          test "$(git rev-parse HEAD:research/related-work-novelty-boundary-2025-2026/v0.5)" = 'd735e56df71952bbd98f09b2d8884db44d511f0b'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --exit-code "$expected" HEAD^1 -- research/related-work-novelty-boundary-2025-2026/v0.1 research/related-work-novelty-boundary-2025-2026/v0.2 research/related-work-novelty-boundary-2025-2026/v0.3 research/related-work-novelty-boundary-2025-2026/v0.4
           fi
           git cat-file -e "$expected^{commit}"
 
@@ -69,6 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           base='1473ab2005c876816dab12ae46ed7f39bbfbad6b'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base=$(git rev-parse HEAD^1); fi
           mapfile -t changed < <(git diff --name-only "$base" HEAD)
           for path in "${changed[@]}"; do
             case "$path" in
@@ -87,6 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           base='1473ab2005c876816dab12ae46ed7f39bbfbad6b'
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base=$(git rev-parse HEAD^1); fi
           if ! git diff --quiet "$base" HEAD -- research/related-work-novelty-boundary-2025-2026/v0.1 research/related-work-novelty-boundary-2025-2026/v0.2 research/related-work-novelty-boundary-2025-2026/v0.3 research/related-work-novelty-boundary-2025-2026/v0.4; then
             echo 'v0.5 attempted to rewrite frozen predecessor research evidence' >&2
             exit 1
