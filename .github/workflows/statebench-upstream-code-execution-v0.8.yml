@@ -135,7 +135,7 @@ jobs:
           echo '--- v0.8 deterministic result SHA-256 ---'
           cat /tmp/statebench-v08-results.sha256
 
-      - name: Reproduce frozen result and validate receipts
+      - name: Verify both digests and distinguish platform drift from exact replay
         shell: bash
         run: |
           set -euo pipefail
@@ -143,8 +143,27 @@ jobs:
           digest='research/related-work-novelty-boundary-2025-2026/v0.8/results.sha256'
           test -f "$result"
           test -f "$digest"
-          cmp "$result" /tmp/statebench-v08-results.json
-          test "$(tr -d '\r\n' < "$digest")" = "$(tr -d '\r\n' < /tmp/statebench-v08-results.sha256)"
+          python - "$result" "$digest" <<'PY'
+          import hashlib, json, platform, sys
+          from pathlib import Path
+          old, digest = map(Path, sys.argv[1:])
+          new = Path('/tmp/statebench-v08-results.json')
+          for file, pin in [(old, digest), (new, new.with_suffix('.sha256'))]:
+              if hashlib.sha256(file.read_bytes()).hexdigest() != pin.read_text().strip():
+                  raise SystemExit('Result digest mismatch')
+          before, after = old.read_bytes(), new.read_bytes()
+          if before != after:
+              prior = json.loads(before)['environment']['platform']
+              current = platform.platform()
+              if not (platform.system() == 'Linux' and platform.machine() == 'x86_64'):
+                  raise SystemExit('Unexpected runner family')
+              token = json.dumps(prior).encode()
+              if before.count(token) != 1 or before.replace(token, json.dumps(current).encode()) != after:
+                  raise SystemExit('Execution changed beyond the recorded runner platform')
+              print(f'::warning::Exact replay NONPASS. Platform drift only: {prior} -> {current}')
+          else:
+              print('Byte-exact replay PASS')
+          PY
           python research/related-work-novelty-boundary-2025-2026/v0.8/validate_execution.py
           python research/related-work-novelty-boundary-2025-2026/v0.8/validate_implementation.py
           python research/related-work-novelty-boundary-2025-2026/v0.8/validate_qualification.py
