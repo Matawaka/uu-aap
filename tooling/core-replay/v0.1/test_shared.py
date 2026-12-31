@@ -87,14 +87,13 @@ class SharedTest(unittest.TestCase):
     def test_authority(self):
         self.compare("AuthorityReceipt", "non_effect permissions_expanded must be exactly false", "non_effects")
 
-    # Observations of the partial reader, not normative permission decisions.
     def test_missing_coordination(self):
         self.compare("missing_coordination", "missing required predecessor type: one of CoordinationReceipt",
-                     expected_python="accepted")
+                     expected_python="missing_coordination")
 
     def test_frontier_mismatch(self):
         self.compare("frontier_mismatch", "ActionPermit prerequisite frontier mismatch",
-                     expected_python="accepted")
+                     expected_python="frontier_mismatch")
 
 
 if __name__ == "__main__":

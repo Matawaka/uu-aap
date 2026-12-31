@@ -17,6 +17,20 @@ def identity(receipt):
     return "sha256:" + hashlib.sha256(data.encode("ascii")).hexdigest()
 
 
+def check_permit(permit, parents):
+    """Core v0.1 direct prerequisites and pre-action revision only."""
+    types = {parent["receipt_type"] for parent in parents}
+    if "CoordinationReceipt" not in types:
+        raise ValueError("missing_coordination")
+    if not {"StateReceipt", "IntentReceipt"} <= types or not types.intersection(
+        {"AuthorityReceipt", "ResponsibilityReceipt"}
+    ):
+        raise ValueError("missing_prerequisite")
+    revision = permit["frontier"]["revision"]
+    if any(parent["frontier"]["revision"] != revision for parent in parents):
+        raise ValueError("frontier_mismatch")
+
+
 def replay(receipts):
     seen = {}
     for r in receipts:
@@ -29,10 +43,14 @@ def replay(receipts):
             raise ValueError("non_effects")
         SCHEMA.validate(r)
         subject = (r["subject"]["id"], r["subject"]["scope"])
-        for parent in r["predecessor_receipt_hashes"]:
-            if seen.get(parent) != subject:
+        parents = []
+        for ref in r["predecessor_receipt_hashes"]:
+            if ref not in seen or seen[ref][0] != subject:
                 raise ValueError("predecessor")
-        seen[digest] = subject
+            parents.append(seen[ref][1])
+        if r["receipt_type"] == "ActionPermit":
+            check_permit(r, parents)
+        seen[digest] = (subject, r)
     return list(seen)
 
 

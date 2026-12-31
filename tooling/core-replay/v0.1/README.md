@@ -38,7 +38,7 @@ Local result: 8/8 tests passed, including three shared inputs. The harness regen
 
 No decision differences in these three cases. Python gives a coarser diagnostic. This does not establish gate parity. Next: measure missing coordination and mismatched frontier on full ActionPermit chains before changing either reader. Preserve any differing decisions.
 
-## P1.3 · ActionPermit divergence record
+## P1.3 · Historical ActionPermit divergence record
 
 Base `ca722c986ca318f8eb4b563f988810ae24826742`. Run the P1.2 discovery command above. Local result: 10/10 tests passed on Node 24 and Python, including **two observed disagreements** on five shared inputs. The three earlier decisions and input hashes remained unchanged. A passing observation test preserves the discrepancy. It does not certify conformance.
 
@@ -52,3 +52,21 @@ Each case starts from the original nine receipts. The harness rebuilds identitie
 Python resolves supplied links but checks neither required predecessor types nor prerequisite frontier agreement. Its acceptance gives no execution authority. Gate parity failed in both cases.
 
 P1.4: verify the two gate requirements against the public contract and document any ambiguity. Implement supported checks in the independent reader, retain this historical result, and replay these exact inputs plus the three controls. Report remaining differences.
+
+## P1.4 · Direct prerequisites and revision
+
+Reproduce the two historical failures at [#1059](https://github.com/Matawaka/uu-aap/commit/018fd328e21d7ee2afa5513888589826c9feae56) using the P1.2 discovery command. Run the same command on this revision for the corrected observations.
+
+[Core v0.1](../../../protocols/core/v0.1/README.md#frontier-rules) requires a shared pre-action frontier and rejects missing prerequisites. [Validator guide, step 6](../../../docs/core/UU-AAP-Core-VALIDATOR-v0.1.ru.md#L74) specifies direct StateReceipt, IntentReceipt, AuthorityReceipt or ResponsibilityReceipt, and CoordinationReceipt. Python now requires these groups on ActionPermit and compares every direct predecessor revision to the permit revision. Mere earlier presence of coordination is insufficient. Observation times need not be identical for this check.
+
+Local replay before and after the change: 10/10 tests passed in both versions under their respective expectations. The five serialized input SHA-256 values matched the P1.2 and P1.3 tables. JS, the contract and mutation generation were unchanged.
+
+| Scenario | Python before | Python after | JS both runs |
+| --- | --- | --- | --- |
+| Baseline | accept | accept | accept |
+| Missing intent flag | reject | reject | reject |
+| Expanded permissions | reject | reject | reject |
+| Missing coordination link | accept | reject (missing_coordination) | reject |
+| Permit revision mismatch | accept | reject (frontier_mismatch) | reject |
+
+Decision agreement increased from 3/5 to 5/5 on these inputs only. Python still reports coarser non-effect errors. Replay is partial and grants no authority. P1.5: test the alternative ResponsibilityReceipt path and absence of both authority types on shared chains. Preserve any differences before further changes.
