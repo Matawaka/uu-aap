@@ -86,3 +86,19 @@ The JS CLI prints PASS positive after validateChain returns. Its later permissio
 Both JS rejections report a missing direct AuthorityReceipt or ResponsibilityReceipt at coordination. The isolated third control shows why the eight-receipt decision alone misses the Python coverage gap. No execution authority follows from acceptance.
 
 P1.6: check direct coordination prerequisites against the public contract, implement confirmed Python checks, and separate JS candidate validation from fixture-specific self-tests while retaining the original negative controls. Update observation expectations only after preserving these results and rerun all eight inputs.
+
+## P1.6 · Coordination checks and separate JS candidate validation
+
+P1.5 is retained above. To reproduce the earlier 7/8 result and CLI TypeError use [the pre-fix revision](https://github.com/Matawaka/uu-aap/commit/7dd2a3011b38d1ee571a09a004c77720aa00adf9). The same P1.2 discovery command now runs 15 tests, including eight shared chains, isolated missing availability and intent checks in Python, and a JS self-test regression.
+
+From the repository root, validate one Core v0.1 fixture with the existing fixture ID requirement:
+
+```sh
+node protocols/core/v0.1/validate-core.js --input protocols/core/v0.1/end-to-end.fixture.json
+```
+
+With no arguments the CLI runs the bundled positive and all four negative controls. With --input it validates only the specified file. Python now requires direct AvailabilityClaim, IntentReceipt and at least one of AuthorityReceipt or ResponsibilityReceipt for CoordinationReceipt per [validator guide step 5](../../../docs/core/UU-AAP-Core-VALIDATOR-v0.1.ru.md#L73).
+
+Local comparison: 15/15 tests passed. All eight serialized input hashes matched the pre-fix run. Both readers accepted baseline and responsibility (JS exit 0). Both rejected neither and coordination_only_gap at coordination. The missing intent flag, expanded permissions, missing coordination link at permit, and mismatched permit revision stayed rejected. Agreement on these inputs: 8/8. This does not establish full conformance.
+
+Next: compare revision mismatch isolated at coordination and the combined authority + responsibility case. Record differences before further changes.

@@ -1,7 +1,6 @@
 """Replay byte-identical full Core fixtures through Python and the JS CLI."""
 import hashlib
 import json
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -76,12 +75,10 @@ class SharedTest(unittest.TestCase):
             seen.add(row["content_hash"])
 
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("validate-core.js", "receipt-envelope.schema.json"):
-                shutil.copyfile(CORE / name, Path(tmp) / name)
             path = Path(tmp) / FIXTURE.name
             raw = json.dumps(data, separators=(",", ":")).encode()
             path.write_bytes(raw)
-            result = subprocess.run(["node", "validate-core.js"], cwd=tmp,
+            result = subprocess.run(["node", str(CORE / "validate-core.js"), "--input", str(path)],
                                     capture_output=True, text=True, timeout=15)
             self.assertEqual(path.read_bytes(), raw)
             try:
@@ -92,13 +89,8 @@ class SharedTest(unittest.TestCase):
             js = next((s for s in result.stderr.splitlines() if s.startswith("Error:")), "")
             print(kind or "baseline", hashlib.sha256(raw).hexdigest(), py, js or result.returncode)
             self.assertEqual(py, expected_python)
-            if kind == "responsibility":
-                # validateChain finishes before the CLI runs its own negative controls.
-                self.assertIn("PASS positive: " + data["fixture_id"], result.stdout)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn("TypeError: Cannot read properties of undefined", result.stderr)
-                self.assertIn("receipt.non_effects.permissions_expanded = true", result.stderr)
-            elif reason:
+            self.assertNotIn("PASS negative:", result.stdout)
+            if reason:
                 self.assertNotIn("PASS positive:", result.stdout)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(reason, js)
@@ -106,16 +98,34 @@ class SharedTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("PASS positive:", result.stdout)
 
+    def test_default_self_tests(self):
+        result = subprocess.run(["node", str(CORE / "validate-core.js")],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.count("PASS negative:"), 4)
+        self.assertIn("UU-AAP Core v0.1 conformance validation PASS", result.stdout)
+
+    def test_coordination_requires_availability_and_intent(self):
+        for kind in ("AvailabilityClaim", "IntentReceipt"):
+            with self.subTest(kind=kind):
+                rows = json.loads(FIXTURE.read_bytes())["receipts"]
+                parent = next(r for r in rows if r["receipt_type"] == kind)
+                coord = next(r for r in rows if r["receipt_type"] == "CoordinationReceipt")
+                coord["predecessor_receipt_hashes"].remove(parent["content_hash"])
+                rebuild(rows)
+                with self.assertRaisesRegex(ValueError, "^missing_coordination_prerequisite$"):
+                    replay(rows)
+
     def test_responsibility(self):
         self.compare("responsibility")
 
     def test_neither(self):
         self.compare("neither", "CoordinationReceipt missing required predecessor type: "
-                     "one of AuthorityReceipt, ResponsibilityReceipt", "missing_prerequisite")
+                     "one of AuthorityReceipt, ResponsibilityReceipt", "missing_coordination_prerequisite")
 
     def test_coordination_only_gap(self):
         self.compare("coordination_only_gap", "CoordinationReceipt missing required predecessor type: "
-                     "one of AuthorityReceipt, ResponsibilityReceipt", "accepted")
+                     "one of AuthorityReceipt, ResponsibilityReceipt", "missing_coordination_prerequisite")
 
     def test_baseline(self):
         self.compare()

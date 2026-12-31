@@ -365,41 +365,54 @@ function expectFailure(name, fixture, pattern) {
 const schema = JSON.parse(fs.readFileSync(SCHEMA_PATH, "utf8"));
 if (schema.title !== "UU-AAP Core v0.1 Receipt Envelope") fail("receipt schema title mismatch");
 
-const fixture = JSON.parse(fs.readFileSync(FIXTURE_PATH, "utf8"));
-validateChain(fixture);
-process.stdout.write(`PASS positive: ${fixture.fixture_id}\n`);
-
-{
-  const mutated = deepClone(fixture);
-  const receipt = mutated.receipts.find((r) => r.receipt_type === "IntentReceipt");
-  delete receipt.non_effects.action_performed;
-  rehash(receipt);
-  expectFailure("missing intent non-effect", mutated, /missing required non_effect action_performed/);
+function validateInput(file) {
+  const fixture = JSON.parse(fs.readFileSync(file, "utf8"));
+  validateChain(fixture);
+  process.stdout.write(`PASS positive: ${fixture.fixture_id}\n`);
+  return fixture;
 }
 
-{
-  const mutated = deepClone(fixture);
-  const receipt = mutated.receipts.find((r) => r.receipt_type === "AuthorityReceipt");
-  receipt.non_effects.permissions_expanded = true;
-  rehash(receipt);
-  expectFailure("implicit permission expansion", mutated, /permissions_expanded must be exactly false/);
+function runSelfTests() {
+  const fixture = validateInput(FIXTURE_PATH);
+  {
+    const mutated = deepClone(fixture);
+    const receipt = mutated.receipts.find((r) => r.receipt_type === "IntentReceipt");
+    delete receipt.non_effects.action_performed;
+    rehash(receipt);
+    expectFailure("missing intent non-effect", mutated, /missing required non_effect action_performed/);
+  }
+
+  {
+    const mutated = deepClone(fixture);
+    const receipt = mutated.receipts.find((r) => r.receipt_type === "AuthorityReceipt");
+    receipt.non_effects.permissions_expanded = true;
+    rehash(receipt);
+    expectFailure("implicit permission expansion", mutated, /permissions_expanded must be exactly false/);
+  }
+
+  {
+    const mutated = deepClone(fixture);
+    const permit = mutated.receipts.find((r) => r.receipt_type === "ActionPermit");
+    const coordinationHash = mutated.receipts.find((r) => r.receipt_type === "CoordinationReceipt").content_hash;
+    permit.predecessor_receipt_hashes = permit.predecessor_receipt_hashes.filter((hash) => hash !== coordinationHash);
+    rehash(permit);
+    expectFailure("missing coordination at action gate", mutated, /missing required predecessor type: one of CoordinationReceipt/);
+  }
+
+  {
+    const mutated = deepClone(fixture);
+    const permit = mutated.receipts.find((r) => r.receipt_type === "ActionPermit");
+    permit.frontier.revision = "git:example/mismatched@cccccccccccccccccccccccccccccccccccccccc";
+    rehash(permit);
+    expectFailure("action gate frontier mismatch", mutated, /ActionPermit prerequisite frontier mismatch/);
+  }
+
+  process.stdout.write("UU-AAP Core v0.1 conformance validation PASS\n");
 }
 
-{
-  const mutated = deepClone(fixture);
-  const permit = mutated.receipts.find((r) => r.receipt_type === "ActionPermit");
-  const coordinationHash = mutated.receipts.find((r) => r.receipt_type === "CoordinationReceipt").content_hash;
-  permit.predecessor_receipt_hashes = permit.predecessor_receipt_hashes.filter((hash) => hash !== coordinationHash);
-  rehash(permit);
-  expectFailure("missing coordination at action gate", mutated, /missing required predecessor type: one of CoordinationReceipt/);
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  if (args.length === 0) runSelfTests();
+  else if (args.length === 2 && args[0] === "--input") validateInput(args[1]);
+  else fail("Usage: node validate-core.js [--input fixture.json]");
 }
-
-{
-  const mutated = deepClone(fixture);
-  const permit = mutated.receipts.find((r) => r.receipt_type === "ActionPermit");
-  permit.frontier.revision = "git:example/mismatched@cccccccccccccccccccccccccccccccccccccccc";
-  rehash(permit);
-  expectFailure("action gate frontier mismatch", mutated, /ActionPermit prerequisite frontier mismatch/);
-}
-
-process.stdout.write("UU-AAP Core v0.1 conformance validation PASS\n");
