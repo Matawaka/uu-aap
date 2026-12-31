@@ -15,8 +15,25 @@ Local observations before any contract changes:
 
 - Python reproduced 9/9 ordered content hashes, validated the envelopes and resolved prior links within subject ID and scope. The JS suite accepted the published chain.
 - Python rejected stale issuer identity and an unknown predecessor. It rejected missing IntentReceipt.action_performed and true AuthorityReceipt.permissions_expanded under non_effects after recomputing each mutated identity. Both unmodified prefixes passed. Prefixes isolate the flag check from downstream links.
-- JS reported PASS for its own four negative controls including missing intent non-effect and implicit permission expansion. No shared mutated inputs were compared. Gate coordination and frontier controls remain JS-only here.
+- JS reported PASS for its own four negative controls including missing intent non-effect and implicit permission expansion. The first cycle used separate inputs. See P1.2 below. Gate coordination and frontier controls remain JS-only here.
 
 Scope is the published ASCII fixture. Only the two named flags are checked for presence. All supplied non-effects must be false. No general canonicalization, signature verification, complete chain or ActionPermit decision is implemented.
 
-Next: replay the same two flag mutations through both implementations on full chains with all downstream references rebuilt. Record first rejection reasons and any divergence before changing rules.
+## P1.2 · Shared full-chain controls
+
+Base `2c69a00bcaa4df2e55d4827f0dccc71fab2bc23d`. With Node 24 and the Python environment above:
+
+```sh
+cd tooling/core-replay/v0.1
+python -B -m unittest discover
+```
+
+Local result: 8/8 tests passed, including three shared inputs. The harness regenerates all nine identities in order after each mutation, replaces exact old hash references throughout the receipts and checks identities and backward links before replay. Both readers consume the same compact JSON bytes. JS runs from a temporary copy with its original schema.
+
+| Input | Python | JS | SHA-256 of serialized input |
+| --- | --- | --- | --- |
+| Baseline | accept | accept | edeab0e5837969add0dc666958e437d32f9ecad57a7354771f56469b0542a075 |
+| Delete IntentReceipt action_performed | reject: non_effects | receipts[2] missing required non_effect action_performed | 12e6e37d02536b4e049af3e237198710c0bf46867abceb0fa614efc2de8f80d9 |
+| Set AuthorityReceipt permissions_expanded true | reject: non_effects | receipts[3] non_effect permissions_expanded must be exactly false | 09cfbb643ef8db309d23a185fd17d5d7815ee1a48c41585797e3b34a7053cb7c |
+
+No decision differences in these three cases. Python gives a coarser diagnostic. This does not establish gate parity. Next: measure missing coordination and mismatched frontier on full ActionPermit chains before changing either reader. Preserve any differing decisions.
