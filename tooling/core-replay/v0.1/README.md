@@ -37,3 +37,18 @@ Local result: 8/8 tests passed, including three shared inputs. The harness regen
 | Set AuthorityReceipt permissions_expanded true | reject: non_effects | receipts[3] non_effect permissions_expanded must be exactly false | 09cfbb643ef8db309d23a185fd17d5d7815ee1a48c41585797e3b34a7053cb7c |
 
 No decision differences in these three cases. Python gives a coarser diagnostic. This does not establish gate parity. Next: measure missing coordination and mismatched frontier on full ActionPermit chains before changing either reader. Preserve any differing decisions.
+
+## P1.3 · ActionPermit divergence record
+
+Base `ca722c986ca318f8eb4b563f988810ae24826742`. Run the P1.2 discovery command above. Local result: 10/10 tests passed on Node 24 and Python, including **two observed disagreements** on five shared inputs. The three earlier decisions and input hashes remained unchanged. A passing observation test preserves the discrepancy. It does not certify conformance.
+
+Each case starts from the original nine receipts. The harness rebuilds identities and references and checks links before both readers see identical bytes. Neither validator was modified.
+
+| Mutation | Python partial replay | JS first error | SHA-256 of input |
+| --- | --- | --- | --- |
+| Remove only the direct CoordinationReceipt predecessor from ActionPermit, keeping the coordination receipt in the chain | accepted | ActionPermit missing required predecessor type: one of CoordinationReceipt | 54167721ae9c32942a7439810f2066fa0c94a24bb5c9e31c1fc28ab760d70fe8 |
+| Change only ActionPermit frontier.revision before rebuilding | accepted | ActionPermit prerequisite frontier mismatch | 661c8e4bf7c90c4ab6ec667021a015c173321bebe8df49bb406120f773f86e55 |
+
+Python resolves supplied links but checks neither required predecessor types nor prerequisite frontier agreement. Its acceptance gives no execution authority. Gate parity failed in both cases.
+
+P1.4: verify the two gate requirements against the public contract and document any ambiguity. Implement supported checks in the independent reader, retain this historical result, and replay these exact inputs plus the three controls. Report remaining differences.
