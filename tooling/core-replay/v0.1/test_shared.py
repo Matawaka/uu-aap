@@ -26,11 +26,21 @@ def rebuild(rows):
 
 
 class SharedTest(unittest.TestCase):
-    def compare(self, kind=None, reason=None):
+    def compare(self, kind=None, reason=None, expected_python="accepted"):
         data = json.loads(FIXTURE.read_bytes())
         rows = data["receipts"]
         self.assertEqual(len(rows), 9)
-        if kind:
+        if kind in ("missing_coordination", "frontier_mismatch"):
+            permit = next(r for r in rows if r["receipt_type"] == "ActionPermit")
+            if kind == "missing_coordination":
+                coordination = next(r for r in rows if r["receipt_type"] == "CoordinationReceipt")
+                permit["predecessor_receipt_hashes"].remove(coordination["content_hash"])
+            else:
+                revision = "git:example/mismatched@" + "c" * 40
+                self.assertNotEqual(permit["frontier"]["revision"], revision)
+                permit["frontier"]["revision"] = revision
+            rebuild(rows)
+        elif kind:
             flags = next(r for r in rows if r["receipt_type"] == kind)["non_effects"]
             if kind == "IntentReceipt":
                 self.assertIs(flags.pop("action_performed"), False)
@@ -60,12 +70,11 @@ class SharedTest(unittest.TestCase):
                 py = str(exc)
             js = next((s for s in result.stderr.splitlines() if s.startswith("Error:")), "")
             print(kind or "baseline", hashlib.sha256(raw).hexdigest(), py, js or result.returncode)
+            self.assertEqual(py, expected_python)
             if reason:
-                self.assertEqual(py, "non_effects")
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(reason, js)
             else:
-                self.assertEqual(py, "accepted")
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("PASS positive:", result.stdout)
 
@@ -73,10 +82,19 @@ class SharedTest(unittest.TestCase):
         self.compare()
 
     def test_intent(self):
-        self.compare("IntentReceipt", "missing required non_effect action_performed")
+        self.compare("IntentReceipt", "missing required non_effect action_performed", "non_effects")
 
     def test_authority(self):
-        self.compare("AuthorityReceipt", "non_effect permissions_expanded must be exactly false")
+        self.compare("AuthorityReceipt", "non_effect permissions_expanded must be exactly false", "non_effects")
+
+    # Observations of the partial reader, not normative permission decisions.
+    def test_missing_coordination(self):
+        self.compare("missing_coordination", "missing required predecessor type: one of CoordinationReceipt",
+                     expected_python="accepted")
+
+    def test_frontier_mismatch(self):
+        self.compare("frontier_mismatch", "ActionPermit prerequisite frontier mismatch",
+                     expected_python="accepted")
 
 
 if __name__ == "__main__":
