@@ -48,7 +48,13 @@ def replay(receipts):
             if ref not in seen or seen[ref][0] != subject:
                 raise ValueError("predecessor")
             parents.append(seen[ref][1])
-        if r["receipt_type"] == "ActionPermit":
+        if r["receipt_type"] == "CoordinationReceipt":
+            types = {parent["receipt_type"] for parent in parents}
+            if not {"AvailabilityClaim", "IntentReceipt"} <= types or not types.intersection(
+                {"AuthorityReceipt", "ResponsibilityReceipt"}
+            ):
+                raise ValueError("missing_coordination_prerequisite")
+        elif r["receipt_type"] == "ActionPermit":
             check_permit(r, parents)
         seen[digest] = (subject, r)
     return list(seen)
