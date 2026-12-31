@@ -30,7 +30,28 @@ class SharedTest(unittest.TestCase):
         data = json.loads(FIXTURE.read_bytes())
         rows = data["receipts"]
         self.assertEqual(len(rows), 9)
-        if kind in ("missing_coordination", "frontier_mismatch"):
+        if kind in ("responsibility", "neither", "coordination_only_gap"):
+            auth = next(r for r in rows if r["receipt_type"] == "AuthorityReceipt")
+            if kind == "responsibility":
+                auth.update(
+                    receipt_type="ResponsibilityReceipt",
+                    assertions={"responsibility_bound": True},
+                    payload={"basis": "preexisting_test_responsibility"},
+                    non_effects=dict.fromkeys(("authority_expanded", "permissions_expanded",
+                                               "action_performed", "liability_established"), False),
+                )
+            else:
+                targets = {"CoordinationReceipt"}
+                if kind == "neither":
+                    rows.remove(auth)
+                    targets.add("ActionPermit")
+                for row in rows:
+                    if row["receipt_type"] in targets:
+                        row["predecessor_receipt_hashes"].remove(auth["content_hash"])
+                if kind == "neither":
+                    self.assertNotIn(auth["content_hash"], json.dumps(rows))
+            rebuild(rows)
+        elif kind in ("missing_coordination", "frontier_mismatch"):
             permit = next(r for r in rows if r["receipt_type"] == "ActionPermit")
             if kind == "missing_coordination":
                 coordination = next(r for r in rows if r["receipt_type"] == "CoordinationReceipt")
@@ -71,12 +92,30 @@ class SharedTest(unittest.TestCase):
             js = next((s for s in result.stderr.splitlines() if s.startswith("Error:")), "")
             print(kind or "baseline", hashlib.sha256(raw).hexdigest(), py, js or result.returncode)
             self.assertEqual(py, expected_python)
-            if reason:
+            if kind == "responsibility":
+                # validateChain finishes before the CLI runs its own negative controls.
+                self.assertIn("PASS positive: " + data["fixture_id"], result.stdout)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("TypeError: Cannot read properties of undefined", result.stderr)
+                self.assertIn("receipt.non_effects.permissions_expanded = true", result.stderr)
+            elif reason:
+                self.assertNotIn("PASS positive:", result.stdout)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(reason, js)
             else:
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("PASS positive:", result.stdout)
+
+    def test_responsibility(self):
+        self.compare("responsibility")
+
+    def test_neither(self):
+        self.compare("neither", "CoordinationReceipt missing required predecessor type: "
+                     "one of AuthorityReceipt, ResponsibilityReceipt", "missing_prerequisite")
+
+    def test_coordination_only_gap(self):
+        self.compare("coordination_only_gap", "CoordinationReceipt missing required predecessor type: "
+                     "one of AuthorityReceipt, ResponsibilityReceipt", "accepted")
 
     def test_baseline(self):
         self.compare()

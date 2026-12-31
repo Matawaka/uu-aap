@@ -70,3 +70,19 @@ Local replay before and after the change: 10/10 tests passed in both versions un
 | Permit revision mismatch | accept | reject (frontier_mismatch) | reject |
 
 Decision agreement increased from 3/5 to 5/5 on these inputs only. Python still reports coarser non-effect errors. Replay is partial and grants no authority. P1.5: test the alternative ResponsibilityReceipt path and absence of both authority types on shared chains. Preserve any differences before further changes.
+
+## P1.5 · Responsibility branch and missing evidence
+
+Base `3e92f8e4386c09525a9b856ef842be7462a2389a`. Run the P1.2 discovery command with Node 24. Local result: 13/13 observation tests passed. Seven of eight shared inputs agreed at chain level. The CLI exit status and the first rejection point are separate observations. No reader changes.
+
+| Mutation | Python replay | JS validateChain | SHA-256 of serialized input |
+| --- | --- | --- | --- |
+| Substitute a synthetic ResponsibilityReceipt and rebuild links | accept | accept, then CLI exits 1 | 81bfb941eebd343a1c42130998eda59485f6fcf2bbbd2296d6097ccdd1a32a28 |
+| Remove AuthorityReceipt and both incoming references, leaving eight receipts and neither type | reject at ActionPermit (missing_prerequisite) | reject at CoordinationReceipt | 8b74e5cefe9c12e348ac2ffa00e64c82ca07410ab06a71c010294226d9bdd2e0 |
+| Remove only the authority link from CoordinationReceipt, retaining the direct ActionPermit link | accept | reject at CoordinationReceipt | 8f1a908135db64b3ac46ed0180f868ed68ba9203c41915438295e8be0da57f07 |
+
+The JS CLI prints PASS positive after validateChain returns. Its later permission-expansion self-test assumes AuthorityReceipt exists and dereferences an undefined receipt on the alternative branch. The observation test explicitly expects this TypeError on Node 24. The synthetic responsibility assertion is a test input only.
+
+Both JS rejections report a missing direct AuthorityReceipt or ResponsibilityReceipt at coordination. The isolated third control shows why the eight-receipt decision alone misses the Python coverage gap. No execution authority follows from acceptance.
+
+P1.6: check direct coordination prerequisites against the public contract, implement confirmed Python checks, and separate JS candidate validation from fixture-specific self-tests while retaining the original negative controls. Update observation expectations only after preserving these results and rerun all eight inputs.
